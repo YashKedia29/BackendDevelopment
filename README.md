@@ -201,7 +201,11 @@ Demonstrates how PostgreSQL can serve as both a relational and document database
 
 ## PBL Assignment
 
-The Project-Based Learning assignment (a FastAPI Student Management API with Docker and a CI/CD pipeline) is **not part of this repository**. The previously linked repository `YashKedia29/Backend-PBL` does not exist on GitHub (checked 2026-12-01); add the link here once the PBL repository is published.
+The Project-Based Learning assignment focuses on **Socket.IO and real-time communication** as part of the Backend Development coursework.
+
+The presentation is included in this repository:
+
+**[View PBL Assignment Presentation — Socket.IO](SocketIO.pptx)**
 
 ---
 
@@ -242,19 +246,6 @@ python tools/build_docs.py --check   # exits 1 if docs/ is out of date
 ```
 
 The homepage has the coursework list written directly into the HTML, so it works on GitHub Pages and when `docs/index.html` is opened straight from disk.
-
----
-
-## Tracking Documents
-
-- [Coursework Inventory](BACKEND_COURSEWORK_INVENTORY.md) — course requirements and where each one is implemented
-- [Completion Tracker](BACKEND_COMPLETION_TRACKER.md) — status and verification of every folder
-- [Screenshot Inventory](SCREENSHOT_INVENTORY.md) — every screenshot, what it shows and its provenance
-- [Repository Comparison](REPOSITORY_COMPARISON.md) — this repository compared with the reference repository
-- [Change Log](CHANGELOG_FINAL.md) and [Validation Report](VALIDATION_REPORT.md) — the latest round of fixes and how they were tested
-- [What Changed for Yash Kedia](WHAT_CHANGED_FOR_YASH.md) — plain-language summary of the changes and next steps
-- [Setup Instructions](SETUP_INSTRUCTIONS.md) — installing the tools and running every project
-- [Upload Instructions](UPLOAD_INSTRUCTIONS.md) — pushing to GitHub and turning on GitHub Pages
 
 ---
 
