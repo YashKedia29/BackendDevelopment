@@ -50,3 +50,5 @@ media/
 
 # Local working copy of the separate PBL project (kept out of this repository)
 pbl-assignment/
+
+/*.md
