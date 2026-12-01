@@ -323,5 +323,18 @@
       ],
       "path": "theory/Assignment/Assignment 2"
     }
-  ]
+  ],
+  "pbl": {
+    "code": "PBL",
+    "title": "Socket.IO: Real-Time Communication in Backend Development",
+    "desc": "Presentation for the Project-Based Learning assignment: WebSockets, Socket.IO architecture, a minimal Express backend, rooms, broadcasting, use cases and limitations.",
+    "tags": [
+      "Socket.IO",
+      "WebSockets",
+      "Node.js",
+      "Express"
+    ],
+    "pptx": "SocketIO.pptx",
+    "outDir": "pbl/socketio"
+  }
 }

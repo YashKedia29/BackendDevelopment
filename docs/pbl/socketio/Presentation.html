@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBL · Socket.IO: Real-Time Communication in Backend Development — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Presentation for the Project-Based Learning assignment: WebSockets, Socket.IO architecture, a minimal Express backend, rooms, broadcasting, use cases and limitations.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report deck-page">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="../../index.html#pbl" aria-current="page">PBL</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment">Repository</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#pbl">PBL Assignment</a></nav>
+  <header class="report-head">
+    <p class="report-code">PBL</p>
+    <h1>Socket.IO: Real-Time Communication in Backend Development</h1>
+    <p class="report-desc">Presentation for the Project-Based Learning assignment: WebSockets, Socket.IO architecture, a minimal Express backend, rooms, broadcasting, use cases and limitations.</p>
+    <ul class="tags"><li>Socket.IO</li><li>WebSockets</li><li>Node.js</li><li>Express</li></ul>
+    <p class="report-links">
+      <a class="btn" href="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/SocketIO.pptx">Download original .pptx</a>
+      <a class="btn btn--quiet" href="SocketIO.pdf">Open as PDF</a>
+      <a class="btn btn--quiet" href="https://github.com/YashKedia29/BackendDevelopment/blob/main/SocketIO.pptx">View on GitHub</a>
+    </p>
+  </header>
+
+  <section class="deck" id="deck" aria-label="Presentation viewer: Socket.IO: Real-Time Communication in Backend Development" data-count="12">
+    <div class="deck-stage" id="deck-stage">
+      <ol class="deck-slides">
+        <li class="deck-slide" id="slide-1" data-title="Socket.io Implementation">
+          <figure>
+            <img src="slides/slide-01.jpg" width="1600" height="900" alt="Slide 1 of 12: Socket.io Implementation" fetchpriority="high">
+            <figcaption>Slide 1 of 12 · Socket.io Implementation</figcaption>
+          </figure>
+        </li>
+        <li class="deck-slide" id="slide-2" data-title="Introduction to Real-Time Communication">
+          <figure>
+            <img src="slides/slide-02.jpg" width="1600" height="900" alt="Slide 2 of 12: Introduction to Real-Time Communication" loading="lazy">
+            <figcaption>Slide 2 of 12 · Introduction to Real-Time Communication</figcaption>
+          </figure>
+        </li>
+        <li class="deck-slide" id="slide-3" data-title="Understanding WebSockets and How They Work">
+          <figure>
+            <img src="slides/slide-03.jpg" width="1600" height="900" alt="Slide 3 of 12: Understanding WebSockets and How They Work" loading="lazy">
+            <figcaption>Slide 3 of 12 · Understanding WebSockets and How They Work</figcaption>
+          </figure>
+        </li>
+        <li class="deck-slide" id="slide-4" data-title="What is Socket.io?">
+          <figure>
+            <img src="slides/slide-04.jpg" width="1600" height="900" alt="Slide 4 of 12: What is Socket.io?" loading="lazy">
+            <figcaption>Slide 4 of 12 · What is Socket.io?</figcaption>
+          </figure>
+        </li>
+        <li class="deck-slide" id="slide-5" data-title="Socket.io Architecture and Working">
+          <figure>
+            <img src="slides/slide-05.jpg" width="1600" height="900" alt="Slide 5 of 12: Socket.io Architecture and Working" loading="lazy">
+            <figcaption>Slide 5 of 12 · Socket.io Architecture and Working</figcaption>
+          </figure>
+        </li>
+        <li class="deck-slide" id="slide-6" data-title="Implementing Socket.io in a Backend Application">
+          <figure>
+            <img src="slides/slide-06.jpg" width="1600" height="900" alt="Slide 6 of 12: Implementing Socket.io in a Backend Application" loading="lazy">
+            <figcaption>Slide 6 of 12 · Implementing Socket.io in a Backend Application</figcaption>
+          </figure>
+        </li>
+        <li class="deck-slide" id="slide-7" data-title="Socket.io vs Raw WebSockets – Key Differences">
+          <figure>
+            <img src="slides/slide-07.jpg" width="1600" height="900" alt="Slide 7 of 12: Socket.io vs Raw WebSockets – Key Differences" loading="lazy">
+            <figcaption>Slide 7 of 12 · Socket.io vs Raw WebSockets – Key Differences</figcaption>
+          </figure>
+        </li>
+        <li class="deck-slide" id="slide-8" data-title="Room Management in Socket.io">
+          <figure>
+            <img src="slides/slide-08.jpg" width="1600" height="900" alt="Slide 8 of 12: Room Management in Socket.io" loading="lazy">
+            <figcaption>Slide 8 of 12 · Room Management in Socket.io</figcaption>
+          </figure>
+        </li>
+        <li class="deck-slide" id="slide-9" data-title="Broadcasting and Event-Based Communication">
+          <figure>
+            <img src="slides/slide-09.jpg" width="1600" height="900" alt="Slide 9 of 12: Broadcasting and Event-Based Communication" loading="lazy">
+            <figcaption>Slide 9 of 12 · Broadcasting and Event-Based Communication</figcaption>
+          </figure>
+        </li>
+        <li class="deck-slide" id="slide-10" data-title="Real-World Applications and Use Cases">
+          <figure>
+            <img src="slides/slide-10.jpg" width="1600" height="900" alt="Slide 10 of 12: Real-World Applications and Use Cases" loading="lazy">
+            <figcaption>Slide 10 of 12 · Real-World Applications and Use Cases</figcaption>
+          </figure>
+        </li>
+        <li class="deck-slide" id="slide-11" data-title="Challenges, Limitations and Frequently Asked Questions">
+          <figure>
+            <img src="slides/slide-11.jpg" width="1600" height="900" alt="Slide 11 of 12: Challenges, Limitations and Frequently Asked Questions" loading="lazy">
+            <figcaption>Slide 11 of 12 · Challenges, Limitations and Frequently Asked Questions</figcaption>
+          </figure>
+        </li>
+        <li class="deck-slide" id="slide-12" data-title="Conclusion, Key Takeaways and References">
+          <figure>
+            <img src="slides/slide-12.jpg" width="1600" height="900" alt="Slide 12 of 12: Conclusion, Key Takeaways and References" loading="lazy">
+            <figcaption>Slide 12 of 12 · Conclusion, Key Takeaways and References</figcaption>
+          </figure>
+        </li>
+      </ol>
+    </div>
+    <div class="deck-bar" hidden>
+      <button type="button" class="deck-btn" data-prev aria-label="Previous slide"><span aria-hidden="true">←</span> Previous</button>
+      <p class="deck-count" role="status" aria-live="polite"><span class="deck-n"><span data-current>1</span> / 12</span> <span class="deck-title" data-slide-title></span></p>
+      <button type="button" class="deck-btn" data-next aria-label="Next slide">Next <span aria-hidden="true">→</span></button>
+      <button type="button" class="deck-btn deck-btn--quiet" data-fullscreen hidden>Full screen</button>
+    </div>
+    <p class="deck-hint" hidden>Tip: use the ← and → keys, or swipe on a touch screen.</p>
+    <ol class="deck-thumbs" aria-label="All slides" hidden>
+        <li><button type="button" class="deck-thumb" data-go="1" aria-label="Go to slide 1: Socket.io Implementation">
+          <img src="thumbs/slide-01.jpg" width="360" height="202" loading="lazy" alt="">
+          <span class="deck-thumb-n">1</span></button></li>
+        <li><button type="button" class="deck-thumb" data-go="2" aria-label="Go to slide 2: Introduction to Real-Time Communication">
+          <img src="thumbs/slide-02.jpg" width="360" height="202" loading="lazy" alt="">
+          <span class="deck-thumb-n">2</span></button></li>
+        <li><button type="button" class="deck-thumb" data-go="3" aria-label="Go to slide 3: Understanding WebSockets and How They Work">
+          <img src="thumbs/slide-03.jpg" width="360" height="202" loading="lazy" alt="">
+          <span class="deck-thumb-n">3</span></button></li>
+        <li><button type="button" class="deck-thumb" data-go="4" aria-label="Go to slide 4: What is Socket.io?">
+          <img src="thumbs/slide-04.jpg" width="360" height="202" loading="lazy" alt="">
+          <span class="deck-thumb-n">4</span></button></li>
+        <li><button type="button" class="deck-thumb" data-go="5" aria-label="Go to slide 5: Socket.io Architecture and Working">
+          <img src="thumbs/slide-05.jpg" width="360" height="202" loading="lazy" alt="">
+          <span class="deck-thumb-n">5</span></button></li>
+        <li><button type="button" class="deck-thumb" data-go="6" aria-label="Go to slide 6: Implementing Socket.io in a Backend Application">
+          <img src="thumbs/slide-06.jpg" width="360" height="202" loading="lazy" alt="">
+          <span class="deck-thumb-n">6</span></button></li>
+        <li><button type="button" class="deck-thumb" data-go="7" aria-label="Go to slide 7: Socket.io vs Raw WebSockets – Key Differences">
+          <img src="thumbs/slide-07.jpg" width="360" height="202" loading="lazy" alt="">
+          <span class="deck-thumb-n">7</span></button></li>
+        <li><button type="button" class="deck-thumb" data-go="8" aria-label="Go to slide 8: Room Management in Socket.io">
+          <img src="thumbs/slide-08.jpg" width="360" height="202" loading="lazy" alt="">
+          <span class="deck-thumb-n">8</span></button></li>
+        <li><button type="button" class="deck-thumb" data-go="9" aria-label="Go to slide 9: Broadcasting and Event-Based Communication">
+          <img src="thumbs/slide-09.jpg" width="360" height="202" loading="lazy" alt="">
+          <span class="deck-thumb-n">9</span></button></li>
+        <li><button type="button" class="deck-thumb" data-go="10" aria-label="Go to slide 10: Real-World Applications and Use Cases">
+          <img src="thumbs/slide-10.jpg" width="360" height="202" loading="lazy" alt="">
+          <span class="deck-thumb-n">10</span></button></li>
+        <li><button type="button" class="deck-thumb" data-go="11" aria-label="Go to slide 11: Challenges, Limitations and Frequently Asked Questions">
+          <img src="thumbs/slide-11.jpg" width="360" height="202" loading="lazy" alt="">
+          <span class="deck-thumb-n">11</span></button></li>
+        <li><button type="button" class="deck-thumb" data-go="12" aria-label="Go to slide 12: Conclusion, Key Takeaways and References">
+          <img src="thumbs/slide-12.jpg" width="360" height="202" loading="lazy" alt="">
+          <span class="deck-thumb-n">12</span></button></li>
+    </ol>
+  </section>
+
+  <section class="deck-outline" aria-labelledby="outline-h">
+    <h2 id="outline-h">In this presentation</h2>
+    <ol>
+        <li><a href="#slide-1" data-go="1">Socket.io Implementation</a></li>
+        <li><a href="#slide-2" data-go="2">Introduction to Real-Time Communication</a></li>
+        <li><a href="#slide-3" data-go="3">Understanding WebSockets and How They Work</a></li>
+        <li><a href="#slide-4" data-go="4">What is Socket.io?</a></li>
+        <li><a href="#slide-5" data-go="5">Socket.io Architecture and Working</a></li>
+        <li><a href="#slide-6" data-go="6">Implementing Socket.io in a Backend Application</a></li>
+        <li><a href="#slide-7" data-go="7">Socket.io vs Raw WebSockets – Key Differences</a></li>
+        <li><a href="#slide-8" data-go="8">Room Management in Socket.io</a></li>
+        <li><a href="#slide-9" data-go="9">Broadcasting and Event-Based Communication</a></li>
+        <li><a href="#slide-10" data-go="10">Real-World Applications and Use Cases</a></li>
+        <li><a href="#slide-11" data-go="11">Challenges, Limitations and Frequently Asked Questions</a></li>
+        <li><a href="#slide-12" data-go="12">Conclusion, Key Takeaways and References</a></li>
+    </ol>
+  </section>
+
+  <nav class="pager" aria-label="Back">
+    <a class="pager-prev" href="../../index.html#pbl"><span class="pager-label">Back to</span><span class="pager-title">Coursework index · PBL Assignment</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Slides are images of <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/SocketIO.pptx">SocketIO.pptx</a>, rendered by <code>tools/render_pbl.py</code>; this page is generated by <code>tools/build_docs.py</code>. The original file is unchanged.</p>
+  </div>
+</footer>
+<script src="../../assets/js/viewer.js"></script>
+</body>
+</html>

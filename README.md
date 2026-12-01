@@ -203,9 +203,9 @@ Demonstrates how PostgreSQL can serve as both a relational and document database
 
 The Project-Based Learning assignment focuses on **Socket.IO and real-time communication** as part of the Backend Development coursework.
 
-The presentation is included in this repository:
+The presentation is included in this repository and can be viewed slide by slide on the website:
 
-**[View PBL Assignment Presentation — Socket.IO](SocketIO.pptx)**
+**[View PBL Assignment Presentation — Socket.IO](https://yashkedia29.github.io/BackendDevelopment/pbl/socketio/Presentation.html)** · [Download the original SocketIO.pptx](SocketIO.pptx)
 
 ---
 

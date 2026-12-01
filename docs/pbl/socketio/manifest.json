@@ -1,0 +1,81 @@
+{
+  "source": "SocketIO.pptx",
+  "sha256": "6f7450d83f2e135235e06296c6398f76b478bacb23d932a6e45379e7b4a1a831",
+  "pdf": "SocketIO.pdf",
+  "slideWidth": 1600,
+  "slideHeight": 900,
+  "slides": [
+    {
+      "n": 1,
+      "title": "Socket.io Implementation",
+      "image": "slides/slide-01.jpg",
+      "thumb": "thumbs/slide-01.jpg"
+    },
+    {
+      "n": 2,
+      "title": "Introduction to Real-Time Communication",
+      "image": "slides/slide-02.jpg",
+      "thumb": "thumbs/slide-02.jpg"
+    },
+    {
+      "n": 3,
+      "title": "Understanding WebSockets and How They Work",
+      "image": "slides/slide-03.jpg",
+      "thumb": "thumbs/slide-03.jpg"
+    },
+    {
+      "n": 4,
+      "title": "What is Socket.io?",
+      "image": "slides/slide-04.jpg",
+      "thumb": "thumbs/slide-04.jpg"
+    },
+    {
+      "n": 5,
+      "title": "Socket.io Architecture and Working",
+      "image": "slides/slide-05.jpg",
+      "thumb": "thumbs/slide-05.jpg"
+    },
+    {
+      "n": 6,
+      "title": "Implementing Socket.io in a Backend Application",
+      "image": "slides/slide-06.jpg",
+      "thumb": "thumbs/slide-06.jpg"
+    },
+    {
+      "n": 7,
+      "title": "Socket.io vs Raw WebSockets – Key Differences",
+      "image": "slides/slide-07.jpg",
+      "thumb": "thumbs/slide-07.jpg"
+    },
+    {
+      "n": 8,
+      "title": "Room Management in Socket.io",
+      "image": "slides/slide-08.jpg",
+      "thumb": "thumbs/slide-08.jpg"
+    },
+    {
+      "n": 9,
+      "title": "Broadcasting and Event-Based Communication",
+      "image": "slides/slide-09.jpg",
+      "thumb": "thumbs/slide-09.jpg"
+    },
+    {
+      "n": 10,
+      "title": "Real-World Applications and Use Cases",
+      "image": "slides/slide-10.jpg",
+      "thumb": "thumbs/slide-10.jpg"
+    },
+    {
+      "n": 11,
+      "title": "Challenges, Limitations and Frequently Asked Questions",
+      "image": "slides/slide-11.jpg",
+      "thumb": "thumbs/slide-11.jpg"
+    },
+    {
+      "n": 12,
+      "title": "Conclusion, Key Takeaways and References",
+      "image": "slides/slide-12.jpg",
+      "thumb": "thumbs/slide-12.jpg"
+    }
+  ]
+}
