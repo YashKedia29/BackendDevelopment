@@ -1,0 +1,327 @@
+{
+  "course": {
+    "title": "Backend Development",
+    "code": "CSFS3008P",
+    "university": "UPES, Dehradun · School of Computer Science",
+    "program": "B.Tech CSE · Semester 5",
+    "faculty": "Prateek Raj Gautam",
+    "student": "Yash Kedia",
+    "sapId": "590018490",
+    "courseMaterial": "https://upessocs.github.io/#d=/Lectures/Backend%20Development/&f=list.txt"
+  },
+  "github": {
+    "owner": "YashKedia29",
+    "repo": "BackendDevelopment",
+    "branch": "main"
+  },
+  "units": [
+    {
+      "number": 1,
+      "name": "Introduction to Backend Development",
+      "items": [
+        {
+          "code": "L03",
+          "title": "Setting Up the Backend Environment",
+          "desc": "The same Student API built with Express (routes, JSON, HTML, EJS) and Flask, plus a branch filter and POST route.",
+          "tags": [
+            "Express",
+            "EJS",
+            "Flask"
+          ],
+          "path": "theory/Lecture 3"
+        },
+        {
+          "code": "L04",
+          "title": "HTTP Requests, DevTools, curl, Postman & fetch",
+          "desc": "Inspecting requests with curl -v, a Postman collection and a fetch() script that filters CSE students.",
+          "tags": [
+            "HTTP",
+            "curl",
+            "Postman"
+          ],
+          "path": "theory/Lecture 4"
+        },
+        {
+          "code": "L05",
+          "title": "RESTful APIs with FastAPI",
+          "desc": "Full CRUD for a Course resource with a department filter, Swagger UI and ReDoc, tested with pytest.",
+          "tags": [
+            "FastAPI",
+            "Swagger",
+            "pytest"
+          ],
+          "path": "theory/Lecture 5"
+        },
+        {
+          "code": "L06",
+          "title": "Sessions, Cookies & State Management",
+          "desc": "Notes on stateless HTTP, cookies, sessions and JWT – practical work is Lab Experiment 12B.",
+          "tags": [
+            "Sessions",
+            "Cookies"
+          ],
+          "path": "theory/Lecture 6"
+        },
+        {
+          "code": "L07",
+          "title": "localStorage, sessionStorage & JSON",
+          "desc": "Web Storage exercises and the JSON stringify/parse problem; the final task is Assignment I.",
+          "tags": [
+            "JavaScript",
+            "Web Storage"
+          ],
+          "path": "theory/Lecture 7"
+        },
+        {
+          "code": "L08",
+          "title": "Server-Side Rendering & Templating",
+          "desc": "EJS table with alternating rows, an About page and custom CSS; FastAPI + Jinja2 date page and static image.",
+          "tags": [
+            "EJS",
+            "Jinja2",
+            "FastAPI"
+          ],
+          "path": "theory/Lecture 8"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Databases and RESTful APIs",
+      "items": [
+        {
+          "code": "L13",
+          "title": "Introduction to Databases",
+          "desc": "Relational vs document databases – the same queries in PostgreSQL and MongoDB.",
+          "tags": [
+            "PostgreSQL",
+            "MongoDB"
+          ],
+          "path": "theory/Lecture 13"
+        },
+        {
+          "code": "L14",
+          "title": "Schema Design & Normalization",
+          "desc": "Library Management ER diagram and schema, and an order table normalized step by step to 3NF.",
+          "tags": [
+            "SQL",
+            "ER diagram",
+            "3NF"
+          ],
+          "path": "theory/Lecture 14"
+        },
+        {
+          "code": "L15",
+          "title": "Data Modeling",
+          "desc": "E-commerce conceptual model, SQLAlchemy models with cascade delete, and validated Mongoose blog schemas.",
+          "tags": [
+            "SQLAlchemy",
+            "Mongoose"
+          ],
+          "path": "theory/Lecture 15"
+        },
+        {
+          "code": "L19",
+          "title": "Implementing RESTful APIs",
+          "desc": "Student Management API with CRUD, filters, pagination, courses, nested enrollments and 404/409/422 errors.",
+          "tags": [
+            "FastAPI",
+            "SQLAlchemy",
+            "SQLite"
+          ],
+          "path": "theory/Lecture 19_RESTful_APIs"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Backend Frameworks",
+      "items": [
+        {
+          "code": "L25",
+          "title": "Introduction to Express.js",
+          "desc": "Project setup for the Student Management System – app.js answering “API is running”.",
+          "tags": [
+            "Express",
+            "nodemon"
+          ],
+          "path": "theory/Lecture 25_Express"
+        },
+        {
+          "code": "L26",
+          "title": "Django Framework (with L27–L31 features)",
+          "desc": "Django Student API extended with logging middleware, a third-party API, auth & permissions, and caching.",
+          "tags": [
+            "Django",
+            "Middleware",
+            "Caching"
+          ],
+          "path": "theory/Lecture 26_Django_Framework"
+        },
+        {
+          "code": "L29",
+          "title": "Testing & Debugging Django",
+          "desc": "19 automated tests (endpoints, models, mocked external service) and two debugging exercises.",
+          "tags": [
+            "Django",
+            "unittest"
+          ],
+          "path": "theory/Lecture 29_Django_Testing_Debugging"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Deployment, CI/CD and Scaling",
+      "items": [
+        {
+          "code": "Docker",
+          "title": "Docker Basic Commands",
+          "desc": "Running nginx, building a custom image from a Dockerfile, and exporting / restoring images.",
+          "tags": [
+            "Docker",
+            "nginx"
+          ],
+          "path": "theory/Docker Basic Commands"
+        },
+        {
+          "code": "Task",
+          "title": "Express.js Task – Containerized App",
+          "desc": "An Express API tested locally, packaged into a Docker image on Ubuntu and run as a container.",
+          "tags": [
+            "Express",
+            "Docker"
+          ],
+          "path": "theory/Express.js Task"
+        },
+        {
+          "code": "L37–39",
+          "title": "Deployment & Containerization",
+          "desc": "The same Student API contract in FastAPI and Express, built as two images and run on separate ports.",
+          "tags": [
+            "Docker",
+            "FastAPI",
+            "Express"
+          ],
+          "path": "theory/Lecture 37-39_Docker_Deployment"
+        }
+      ]
+    }
+  ],
+  "labs": [
+    {
+      "code": "01",
+      "title": "Web Page with All Elements of HTML5",
+      "desc": "Semantic layout, registration form, comparison table, multimedia gallery and interactive elements.",
+      "tags": [
+        "HTML5",
+        "CSS"
+      ],
+      "path": "lab/Experiment-01-HTML5"
+    },
+    {
+      "code": "05",
+      "title": "JavaScript Arrays, Objects & Functions",
+      "desc": "Core JavaScript programs run in the browser and Node.js, plus a library book manager (PBL).",
+      "tags": [
+        "JavaScript",
+        "Node.js"
+      ],
+      "path": "lab/Experiment-05-JavaScript"
+    },
+    {
+      "code": "07–08",
+      "title": "ES6, DOM Manipulation & Event Handling",
+      "desc": "ES6 feature demos, DOM/event demos and an interactive To-Do list using event delegation.",
+      "tags": [
+        "ES6",
+        "DOM"
+      ],
+      "path": "lab/Experiment-07-08-ES6-DOM"
+    },
+    {
+      "code": "12A",
+      "title": "Node.js, npm, Express, nodemon & EJS",
+      "desc": "Routes, parameters, a calculator API, student routes, an EJS timetable and a registration form.",
+      "tags": [
+        "Express",
+        "EJS"
+      ],
+      "path": "lab/Experiment-12-Node-Express-EJS"
+    },
+    {
+      "code": "12B",
+      "title": "State Management: Sessions & Cookies",
+      "desc": "Session login/logout and cookies, a protected dashboard with bcrypt, and a per-session to-do list.",
+      "tags": [
+        "Express",
+        "Sessions"
+      ],
+      "path": "lab/Experiment-12B-Sessions-Cookies"
+    },
+    {
+      "code": "13A",
+      "title": "MongoDB + Mongoose Registration & Login",
+      "desc": "User registration, login and user list stored in MongoDB through a Mongoose schema and model.",
+      "tags": [
+        "MongoDB",
+        "Mongoose"
+      ],
+      "path": "lab/Experiment-13A-Mongoose"
+    },
+    {
+      "code": "13B",
+      "title": "Registration, JWT Login & Todo API",
+      "desc": "REST API with hashed passwords, JWT authentication middleware and per-user todo CRUD.",
+      "tags": [
+        "MongoDB",
+        "JWT"
+      ],
+      "path": "lab/Experiment-13B-Mongo-Todo-JWT"
+    },
+    {
+      "code": "15",
+      "title": "Django To-Do App (Task Tracker)",
+      "desc": "Template inheritance, static files, CSRF-safe actions, Django Admin and 14 automated tests.",
+      "tags": [
+        "Django",
+        "SQLite"
+      ],
+      "path": "lab/Experiment-15-Django-ToDo"
+    },
+    {
+      "code": "Mid-Sem",
+      "title": "My Notes (Mid-Semester Lab Exam)",
+      "desc": "Notes application with create, view, edit and delete, server-rendered with EJS and stored in PostgreSQL. Validated input, proper status codes and automated route tests.",
+      "tags": [
+        "Express",
+        "EJS",
+        "PostgreSQL"
+      ],
+      "path": "lab/MyNotes"
+    }
+  ],
+  "assignments": [
+    {
+      "code": "I",
+      "title": "Notes App with localStorage",
+      "desc": "Add, edit, delete, complete, search, import/export and dark mode – all stored in the browser.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "path": "theory/Assignment/Assignment 1"
+    },
+    {
+      "code": "II",
+      "title": "PostgreSQL as SQL + NoSQL with JSONB",
+      "desc": "JSONB vs JSON, operators, GIN index with EXPLAIN, and a product catalog compared with MongoDB.",
+      "tags": [
+        "PostgreSQL",
+        "MongoDB"
+      ],
+      "path": "theory/Assignment/Assignment 2"
+    }
+  ]
+}

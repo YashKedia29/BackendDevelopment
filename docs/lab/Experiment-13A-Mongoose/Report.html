@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13A · MongoDB + Mongoose Registration &amp; Login — Backend Development (CSFS3008P)</title>
+<meta name="description" content="User registration, login and user list stored in MongoDB through a Mongoose schema and model.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-13A-Mongoose">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#labs">Laboratory Experiments</a></nav>
+  <header class="report-head">
+    <p class="report-code">13A</p>
+    <h1>MongoDB + Mongoose Registration &amp; Login</h1>
+    <p class="report-desc">User registration, login and user list stored in MongoDB through a Mongoose schema and model.</p>
+    <ul class="tags"><li>MongoDB</li><li>Mongoose</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-13A-Mongoose">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Course:</strong> Backend Development (CSFS3008P) | <strong>Lab</strong></p>
+<hr>
+<h2>Objective</h2>
+<p>Build a user management system that stores users in MongoDB through a Mongoose schema and model, with registration, login and listing.</p>
+<h2>Technologies</h2>
+<p>Node.js, Express.js, MongoDB, Mongoose</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Experiment-13A-Mongoose/
+├── server.js          # Express + Mongoose app
+├── test-output.txt    # Test run
+└── screenshot/        # Screenshots
+</code></pre>
+<h2>How to Run</h2>
+<pre><code class="language-bash">npm install
+node server.js                       # http://localhost:3000
+# MongoDB Atlas instead of local:
+MONGO_URL=&quot;mongodb+srv://...&quot; node server.js
+</code></pre>
+<h3>Installing MongoDB (Windows)</h3>
+<ol>
+<li>Install <strong>MongoDB Community Server</strong> (MSI, Complete, Install as a Service) and <strong>mongosh</strong>.</li>
+<li>Check: <code>Get-Service MongoDB</code> shows <em>Running</em>; <code>mongosh</code> connects to <code>127.0.0.1:27017</code>.</li>
+<li>Useful commands: <code>show dbs</code>, <code>use userdb</code>, <code>db.users.find()</code>, <code>db.users.countDocuments()</code>.</li>
+</ol>
+<hr>
+<h2>How It Works</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Connect</td>
+<td><code>mongoose.connect(DB_URL)</code></td>
+</tr>
+<tr>
+<td>Schema</td>
+<td><code>username</code> and <code>email</code> (required, unique), <code>password</code> (required, stores a bcrypt hash), <code>createdAt</code> (default <code>Date.now</code>)</td>
+</tr>
+<tr>
+<td>Model</td>
+<td><code>mongoose.model('User', userSchema)</code> creates collection <code>users</code></td>
+</tr>
+<tr>
+<td>Register</td>
+<td><code>new User({...}).save()</code> — error code <strong>11000</strong> means duplicate username or email</td>
+</tr>
+<tr>
+<td>Login</td>
+<td><code>User.findOne({ username })</code> + <code>bcrypt.compare()</code></td>
+</tr>
+<tr>
+<td>List</td>
+<td><code>User.find()</code></td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Security:</strong> Passwords are hashed with bcrypt (<code>bcryptjs</code>) before they are saved, and every value shown in a page is HTML-escaped. Responses use status codes: 400 missing fields, 401 wrong password, 404 unknown user, 409 duplicate username or email.</p>
+</blockquote>
+<h2>Test Results</h2>
+<pre><code>=== Exp 13A test (MongoDB via Mongoose) ===
+POST /signup yash -&gt; [409] 
+POST /signup duplicate -&gt; already exists [409] 
+POST /signup missing password -&gt; are required [400] 
+POST /signup &lt;script&gt; username -&gt; [409] 
+POST /login wrong pw -&gt; Incorrect password [401] 
+POST /login unknown -&gt; User not found [404] 
+POST /login operator injection -&gt; User not found [404] 
+POST /login ok -&gt; Login successful! Welcome back, yash [200] 
+GET /users -&gt; Username:&lt;/strong&gt; yash Username:&lt;/strong&gt; &amp;lt;script&amp;gt;x&amp;lt;/script&amp;gt; 
+Stored password is a bcrypt hash -&gt; yes
+</code></pre>
+<p>Full output: <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/lab/Experiment-13A-Mongoose/test-output.txt">test-output.txt</a></p>
+<h2>Screenshots</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Server Running</th>
+<th style="text-align: center;">User Registered</th>
+<th style="text-align: center;">Registered Users</th>
+<th style="text-align: center;">Login Successful</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-13A-Mongoose/screenshot/01-server-running.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-13A-Mongoose/screenshot/02-user-registered.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-13A-Mongoose/screenshot/03-registered-users-list.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-13A-Mongoose/screenshot/04-login-success.png"></td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Experiment-12B-Sessions-Cookies/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">12B</span> State Management: Sessions &amp; Cookies</span></a>
+    <a class="pager-next" href="../Experiment-13B-Mongo-Todo-JWT/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">13B</span> Registration, JWT Login &amp; Todo API</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/lab/Experiment-13A-Mongoose/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

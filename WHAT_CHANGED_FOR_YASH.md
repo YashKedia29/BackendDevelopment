@@ -1,0 +1,105 @@
+# What Changed — Summary for Yash Kedia
+
+**Student:** Yash Kedia · **SAP ID:** 590018490 · **GitHub:** YashKedia29 · **Date:** 2026-12-01
+
+A plain-language summary of what was done to your Backend Development repository, what you need to do next, and where to find the details. File-by-file changes are in [CHANGELOG_FINAL.md](CHANGELOG_FINAL.md) and test results are in [VALIDATION_REPORT.md](VALIDATION_REPORT.md).
+
+---
+
+## Important: read this first
+
+Your repository was compared file by file with your friend's repository (UdayBansal0109/BackendDevelopment):
+
+- Both had **exactly the same 345 files**. The differences were mostly the name and SAP ID changed in the text.
+- **All 96 screenshots were exact copies** of his. About 60 of them visibly show his name, his SAP ID (590013278), his Windows user folder (`C:\Users\uday bansal`), or an AI assistant panel.
+- Some recorded output files had the name edited by hand instead of being produced by running the code.
+- `lab/MyNotes` was **his** MongoDB notes app, not yours.
+
+What was **not** done, deliberately:
+
+- Screenshots were **not** edited to show your name. Editing someone else's screenshot to show your identity would be fabricating evidence.
+- Your name was **not** added as the author of projects that are copies of his work. It was added only to your own Notes app.
+- Missing coursework was **not** written for you, because it is graded work.
+
+Everything is flagged honestly in [SCREENSHOT_INVENTORY.md](SCREENSHOT_INVENTORY.md) and [REPOSITORY_COMPARISON.md](REPOSITORY_COMPARISON.md).
+
+---
+
+## 1. Your own Notes app is now in the repository
+
+`lab/MyNotes` now contains **your** app from `My-Notes.zip` (Express + EJS + PostgreSQL), replacing the copied MongoDB app.
+
+**Kept exactly as you made it:** your pages (list, add, edit), your green design and `style.css`, your routes, your messages, your `schema.sql`, and the "General" default category.
+
+**Improved:**
+
+- Empty, blank or too-long input no longer breaks anything. The form comes back with an error message.
+- Correct error codes: 400 for bad input, 404 for a note that doesn't exist, 500 for database problems.
+- Your database password is no longer needed in the project. It goes in a `.env` file that is never uploaded, and `.env.example` shows the format. Your real `.env` from the ZIP was **not** copied into the repository.
+- `npm run db:init` creates the table for you.
+- 17 automated tests (`npm test`) — all pass.
+- Tested for real against a PostgreSQL 18 server: create, view, edit and delete all work.
+- 3 new screenshots of **your** app running.
+- A new README explaining setup, routes and validation.
+
+## 2. The 11 problems from the earlier review
+
+| # | Problem | What was done |
+|:-:|---|---|
+| 1 | 85 broken links on the website | Fixed — 0 broken. The website pages are now generated automatically from the READMEs |
+| 2 | Homepage didn't work when opened from disk, and looked generic | Completely redesigned (see section 3) |
+| 3 | Django secret key in the code, debug always on | Moved to `.env`; debug is off unless you turn it on |
+| 4 | Python version mismatch (3.14 vs 3.12) | Now 3.12+ everywhere; lock files regenerated |
+| 5 | Notes app crashed on missing fields | Fixed in your app, with a test to prove it |
+| 6 | Experiment 01 used online placeholder images | Replaced with local images |
+| 7 | A plaintext password in `users.json` | File deleted (it wasn't used) |
+| 8 | Messy names (`sceernshot`, `.png.png`, odd characters) | All renamed consistently; every link updated |
+| 9 | Empty author fields | Set to "Yash Kedia" for your Notes app only (see "Read this first") |
+| 10 | Dev requirements didn't install everything | Fixed for Lectures 5 and 19 |
+| 11 | Old session notes ("you moved…", stale commit hashes) | Removed; tracking documents rewritten accurately |
+
+## 3. New website homepage
+
+- Calm, academic look: paper-coloured background, dark ink text, one deep-red accent, serif headings. Dark mode is supported.
+- Shows **Yash Kedia — SAP ID 590018490**, the course, the faculty, and real folder counts.
+- Lists every lecture, experiment and assignment, grouped by unit, each with a report link and a source link.
+- Search box and technology filters (Express, Django, PostgreSQL, and so on).
+- Works on phones, tablets and desktops, both from GitHub Pages and when opened straight from your computer.
+
+## 4. Other problems that were found and fixed
+
+- **Django to-do app:** the "logo" was actually a screenshot of an error page, so it showed as a broken image. Replaced with a real logo.
+- **Experiment 13A:** passwords were saved in plain text and the pages were open to script injection. Passwords are now hashed and input is made safe.
+- **Experiment 12B:** secret keys were written in the code; they now come from the environment.
+- **Security updates:** 3 labs had packages with known security problems. Updated — all projects now show 0 problems.
+- **Output files:** the edited output files were regenerated by actually running the code.
+- **PBL link:** the README linked to `YashKedia29/Backend-PBL`, which doesn't exist on GitHub. The link was removed and the README now says so.
+- **README:** removed claims about things that aren't in the repository (CI/CD pipeline, Docker Compose, "complete coursework").
+
+## 5. Everything that was tested
+
+The Notes app (17 tests plus a real database run), both Django projects (14 and 19 tests, on Python 3.13 and 3.14), Lectures 5 and 19 (6 and 8 tests), every Express lab and lecture, the SQL scripts, and the website from disk and over the web at desktop and phone sizes. See [VALIDATION_REPORT.md](VALIDATION_REPORT.md).
+
+**Not tested:** Docker builds (Docker wasn't running) and Python 3.12. Screenshots on the live website will show only after you upload the repository.
+
+## 6. What you need to do
+
+1. **Replace the copied screenshots** with your own. Run each project yourself and capture the screens. [SCREENSHOT_INVENTORY.md](SCREENSHOT_INVENTORY.md) lists every screenshot and which ones show Uday's details.
+2. **Check the code is yours.** Most folders are identical to your friend's repository. Make sure what you submit is your own work, or credit him where it isn't.
+3. **Do the missing coursework**, if your course requires it. 32 items are not in the repository (Experiments 00, 02–04, 06, 09–11, 14; Mid-Exam Sets B and C; Assignment 3; several Unit 2–5 lectures). Their requirements are listed in [BACKEND_COURSEWORK_INVENTORY.md](BACKEND_COURSEWORK_INVENTORY.md).
+4. **Publish your PBL project** and add its link to the README.
+5. **Set up and run the projects** — see [SETUP_INSTRUCTIONS.md](SETUP_INSTRUCTIONS.md).
+6. **Upload to GitHub and turn on Pages** — see [UPLOAD_INSTRUCTIONS.md](UPLOAD_INSTRUCTIONS.md).
+
+## 7. Where everything is
+
+| File | What it contains |
+|---|---|
+| [SETUP_INSTRUCTIONS.md](SETUP_INSTRUCTIONS.md) | Installing tools, `.env` setup, running every project |
+| [UPLOAD_INSTRUCTIONS.md](UPLOAD_INSTRUCTIONS.md) | Pushing to GitHub and enabling GitHub Pages |
+| [CHANGELOG_FINAL.md](CHANGELOG_FINAL.md) | Every file added, changed, renamed or deleted |
+| [VALIDATION_REPORT.md](VALIDATION_REPORT.md) | Every test run and its result |
+| [REPOSITORY_COMPARISON.md](REPOSITORY_COMPARISON.md) | Your repository vs your friend's vs the final version |
+| [SCREENSHOT_INVENTORY.md](SCREENSHOT_INVENTORY.md) | Every screenshot and where it came from |
+| [BACKEND_COMPLETION_TRACKER.md](BACKEND_COMPLETION_TRACKER.md) | Status of each folder |
+| [BACKEND_COURSEWORK_INVENTORY.md](BACKEND_COURSEWORK_INVENTORY.md) | Course requirements and where each is implemented |

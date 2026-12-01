@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L13 · Introduction to Databases — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Relational vs document databases – the same queries in PostgreSQL and MongoDB.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2013">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-2">Unit 2 · Databases and RESTful APIs</a></nav>
+  <header class="report-head">
+    <p class="report-code">L13</p>
+    <h1>Introduction to Databases</h1>
+    <p class="report-desc">Relational vs document databases – the same queries in PostgreSQL and MongoDB.</p>
+    <ul class="tags"><li>PostgreSQL</li><li>MongoDB</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2013">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 2:</strong> Databases and RESTful APIs</p>
+<hr>
+<h2>Objective</h2>
+<p>Compare relational (PostgreSQL) and document (MongoDB) databases by running the same queries on both.</p>
+<h2>Technologies</h2>
+<p>PostgreSQL, MongoDB</p>
+<hr>
+<p>This lecture's lab exercise is the same as optional Lab Experiment 14; its scripts are not included in this repository.</p>
+<h2>Lab Exercise Requirements</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Install PostgreSQL (preferred) or MySQL and create the database <code>student_management</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Create <code>students(id, name, branch, email, enrollment_date)</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Insert at least 5 records</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Queries: CSE students, enrolled after Jan 2024, update a branch, delete a record</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>MongoDB <code>students</code> collection with at least 3 documents</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td>Compare the SQL and MongoDB experience</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Same Queries in SQL and MongoDB</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>PostgreSQL</th>
+<th>MongoDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSE students</td>
+<td><code>SELECT * FROM students WHERE branch = 'CSE';</code></td>
+<td><code>db.students.find({ branch: "CSE" })</code></td>
+</tr>
+<tr>
+<td>After Jan 2024</td>
+<td><code>WHERE enrollment_date &gt; '2024-01-31'</code></td>
+<td><code>{ enrollmentDate: { $gt: new Date("2024-01-31") } }</code></td>
+</tr>
+<tr>
+<td>Update branch</td>
+<td><code>UPDATE students SET branch = 'IT' WHERE id = 2;</code></td>
+<td><code>updateOne({ _id }, { $set: { branch: "IT" } })</code></td>
+</tr>
+<tr>
+<td>Delete</td>
+<td><code>DELETE FROM students WHERE id = 5;</code></td>
+<td><code>deleteOne({ _id })</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Key Concepts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DBMS</strong></td>
+<td>Software that stores, retrieves and protects data (PostgreSQL, MySQL, MongoDB)</td>
+</tr>
+<tr>
+<td><strong>Relational (SQL)</strong></td>
+<td>Tables with a fixed schema, foreign keys, joins, ACID transactions</td>
+</tr>
+<tr>
+<td><strong>Document (NoSQL)</strong></td>
+<td>JSON-like documents, flexible schema, easy horizontal scaling</td>
+</tr>
+<tr>
+<td><strong>ACID</strong></td>
+<td>Atomicity, Consistency, Isolation, Durability</td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Lecture%208/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">L08</span> Server-Side Rendering &amp; Templating</span></a>
+    <a class="pager-next" href="../Lecture%2014/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">L14</span> Schema Design &amp; Normalization</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%2013/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12B · State Management: Sessions &amp; Cookies — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Session login/logout and cookies, a protected dashboard with bcrypt, and a per-session to-do list.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-12B-Sessions-Cookies">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#labs">Laboratory Experiments</a></nav>
+  <header class="report-head">
+    <p class="report-code">12B</p>
+    <h1>State Management: Sessions &amp; Cookies</h1>
+    <p class="report-desc">Session login/logout and cookies, a protected dashboard with bcrypt, and a per-session to-do list.</p>
+    <ul class="tags"><li>Express</li><li>Sessions</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-12B-Sessions-Cookies">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Course:</strong> Backend Development (CSFS3008P) | <strong>Lab</strong></p>
+<hr>
+<h2>Objective</h2>
+<p>Understand how servers maintain state across HTTP requests using <code>express-session</code> for server-side sessions and <code>cookie-parser</code> for client-side cookies.</p>
+<h2>Technologies</h2>
+<p>Node.js, Express.js, express-session, cookie-parser, bcryptjs</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Experiment-12B-Sessions-Cookies/
+├── server.js                    # Tutorial: session login/logout, set/get/delete cookie
+├── exercise1-login.js           # Exercise 1: register, login, dashboard, logout
+├── exercise2-todo.js            # Exercise 2: per-session to-do list + theme cookie
+├── exercises-test-output.txt    # curl test results for both exercises
+└── screenshot/                  # Screenshots
+</code></pre>
+<h2>How to Run</h2>
+<pre><code class="language-bash">npm install
+npm start            # server.js          → http://localhost:3000
+npm run exercise1    # exercise1-login.js → http://localhost:3001
+npm run exercise2    # exercise2-todo.js  → http://localhost:3002
+</code></pre>
+<p>Set <code>SESSION_SECRET</code> in the environment to sign session cookies with a fixed key. If it is not set, each server start uses a random key, so existing sessions end when the server restarts.</p>
+<hr>
+<h2>Application Features</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tutorial</strong> (<code>server.js</code>)</td>
+<td>Session login/logout, <code>res.cookie()</code>, <code>req.cookies</code>, <code>res.clearCookie()</code></td>
+</tr>
+<tr>
+<td><strong>Exercise 1</strong></td>
+<td>Register with bcrypt-hashed passwords, login, protected dashboard via <code>authMiddleware</code>, logout with <code>req.session.destroy()</code></td>
+</tr>
+<tr>
+<td><strong>Exercise 2</strong></td>
+<td>Per-session to-do list stored in <code>req.session.todos</code>, theme cookie (dark/light mode with 30-day expiry)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Test Results</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/dashboard</code> without login</td>
+<td><code>302</code> redirect to <code>/login</code></td>
+</tr>
+<tr>
+<td>Duplicate username or wrong password</td>
+<td>Rejected with appropriate message</td>
+</tr>
+<tr>
+<td>Login, view dashboard, logout, access dashboard again</td>
+<td>Greeting shown, then <code>302</code> redirect</td>
+</tr>
+<tr>
+<td>Two browsers (separate cookie jars)</td>
+<td>Independent to-do lists</td>
+</tr>
+<tr>
+<td><code>GET /theme/dark</code></td>
+<td>Sets <code>theme=dark</code> cookie with <code>Max-Age=2592000</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Full output: <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/lab/Experiment-12B-Sessions-Cookies/exercises-test-output.txt">exercises-test-output.txt</a></p>
+<h2>Screenshots</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Server Running</th>
+<th style="text-align: center;">Session Login</th>
+<th style="text-align: center;">Session Logout</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-12B-Sessions-Cookies/screenshot/01-server-running.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-12B-Sessions-Cookies/screenshot/02-session-login.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-12B-Sessions-Cookies/screenshot/03-session-logout.png"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Cookie Set</strong></td>
+<td style="text-align: center;"><strong>Cookie Retrieved</strong></td>
+<td style="text-align: center;"><strong>Cookie Deleted</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-12B-Sessions-Cookies/screenshot/04-cookie-set.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-12B-Sessions-Cookies/screenshot/05-cookie-retrieved.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-12B-Sessions-Cookies/screenshot/06-cookie-deleted.png"></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>Session vs Cookie</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Session</th>
+<th>Cookie</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stored</td>
+<td>On the server (only the session ID <code>connect.sid</code> is in the browser)</td>
+<td>In the browser</td>
+</tr>
+<tr>
+<td>Use cases</td>
+<td>Login state, shopping cart, to-do list</td>
+<td>Small preferences (theme, language)</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Data hidden from the user</td>
+<td>User can read and modify; use <code>httpOnly</code>, <code>secure</code> and <code>signed</code> flags for protection</td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Experiment-12-Node-Express-EJS/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">12A</span> Node.js, npm, Express, nodemon &amp; EJS</span></a>
+    <a class="pager-next" href="../Experiment-13A-Mongoose/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">13A</span> MongoDB + Mongoose Registration &amp; Login</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/lab/Experiment-12B-Sessions-Cookies/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

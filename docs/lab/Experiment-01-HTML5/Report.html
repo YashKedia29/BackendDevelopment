@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 · Web Page with All Elements of HTML5 — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Semantic layout, registration form, comparison table, multimedia gallery and interactive elements.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-01-HTML5">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#labs">Laboratory Experiments</a></nav>
+  <header class="report-head">
+    <p class="report-code">01</p>
+    <h1>Web Page with All Elements of HTML5</h1>
+    <p class="report-desc">Semantic layout, registration form, comparison table, multimedia gallery and interactive elements.</p>
+    <ul class="tags"><li>HTML5</li><li>CSS</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-01-HTML5">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Course:</strong> Backend Development (CSFS3008P) | <strong>Lab</strong></p>
+<hr>
+<h2>Objective</h2>
+<p>Create a single, well-structured web page that demonstrates semantic, form, table, media and interactive HTML5 elements.</p>
+<h2>Technologies</h2>
+<p>HTML5, CSS3, JavaScript (for <code>&lt;dialog&gt;</code> and <code>&lt;output&gt;</code>)</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Experiment-01-HTML5/
+└── index.html       # Complete page with internal CSS and script
+</code></pre>
+<h2>How to Run</h2>
+<p>Open <code>index.html</code> in any browser. No installation required. Alternatively, use VS Code with the Live Server extension.</p>
+<hr>
+<h2>Practice Tasks Covered</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Task</th>
+<th>Elements Used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Blog-style page layout</td>
+<td><code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, <code>&lt;aside&gt;</code>, <code>&lt;footer&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Event registration form</td>
+<td>text, email, tel, number inputs, <code>&lt;select&gt;</code> with <code>&lt;optgroup&gt;</code>, radio, checkbox, <code>&lt;textarea&gt;</code>, range, file</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Technology comparison table</td>
+<td><code>&lt;table&gt;</code>, <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Multimedia gallery</td>
+<td><code>&lt;picture&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;figure&gt;</code> / <code>&lt;figcaption&gt;</code>, <code>&lt;progress&gt;</code>, <code>&lt;meter&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Interactive elements</td>
+<td><code>&lt;details&gt;</code> / <code>&lt;summary&gt;</code>, <code>&lt;datalist&gt;</code> autocomplete, <code>&lt;dialog&gt;</code> modal, range with <code>&lt;output&gt;</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Page Sections</h2>
+<p>Home, About, Courses, Comparison Table, Contact/Registration Form, Multimedia Gallery, Interactive Elements, Quick Links (aside), Footer</p>
+<hr>
+<h2>Key Concepts</h2>
+<ul>
+<li><strong>Semantic elements</strong> (<code>&lt;article&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;aside&gt;</code>) describe their meaning to browsers and screen readers, improving SEO and accessibility.</li>
+<li><strong><code>&lt;dialog&gt;</code></strong> provides a native modal via <code>showModal()</code> and <code>close()</code>, without requiring a JavaScript library.</li>
+<li><strong><code>&lt;datalist&gt;</code></strong> suggests values to the user while still allowing free-text input.</li>
+<li><strong><code>&lt;aside&gt;</code></strong> holds related but supplementary content, typically rendered as a sidebar.</li>
+</ul>
+<hr>
+<h2>Execution Screenshots</h2>
+<h3>HTML5 Source — Header and Structure</h3>
+<p><code>index.html</code> in VS Code — document head, semantic <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code> and opening <code>&lt;main&gt;</code> section.</p>
+<p><img loading="lazy" alt="HTML5 Source — Header and Structure" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-01-HTML5/screenshot/01-html5-source-top.png"></p>
+<h3>HTML5 Source — Form Section</h3>
+<p>Registration form markup: text, email, tel, number, select, radio, checkbox, textarea, range and file inputs.</p>
+<p><img loading="lazy" alt="HTML5 Source — Form Section" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-01-HTML5/screenshot/02-html5-form-section.png"></p>
+<h3>HTML5 Source — Table Section</h3>
+<p>Technology comparison <code>&lt;table&gt;</code> with <code>&lt;caption&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>, <code>&lt;tfoot&gt;</code> and styled rows.</p>
+<p><img loading="lazy" alt="HTML5 Source — Table Section" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-01-HTML5/screenshot/03-html5-table-section.png"></p>
+<h3>HTML5 Source — Media and Interactive</h3>
+<p>Multimedia gallery and interactive elements: <code>&lt;picture&gt;</code>, <code>&lt;audio&gt;</code>, <code>&lt;video&gt;</code>, <code>&lt;details&gt;</code>, <code>&lt;dialog&gt;</code>.</p>
+<p><img loading="lazy" alt="HTML5 Source — Media and Interactive" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-01-HTML5/screenshot/04-html5-media-interactive.png"></p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <span class="pager-empty"></span>
+    <a class="pager-next" href="../Experiment-05-JavaScript/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">05</span> JavaScript Arrays, Objects &amp; Functions</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/lab/Experiment-01-HTML5/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

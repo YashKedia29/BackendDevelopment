@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L37–39 · Deployment &amp; Containerization — Backend Development (CSFS3008P)</title>
+<meta name="description" content="The same Student API contract in FastAPI and Express, built as two images and run on separate ports.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2037-39_Docker_Deployment">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-4">Unit 4 · Deployment, CI/CD and Scaling</a></nav>
+  <header class="report-head">
+    <p class="report-code">L37–39</p>
+    <h1>Deployment &amp; Containerization</h1>
+    <p class="report-desc">The same Student API contract in FastAPI and Express, built as two images and run on separate ports.</p>
+    <ul class="tags"><li>Docker</li><li>FastAPI</li><li>Express</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2037-39_Docker_Deployment">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 4:</strong> Deployment, CI/CD and Scaling</p>
+<hr>
+<h2>Objective</h2>
+<p>Implement the same Student API contract in FastAPI and Express, then package both as portable Docker images.</p>
+<h2>Technologies</h2>
+<p>Docker, FastAPI, Express.js</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Lecture 37-39_Docker_Deployment/
+└── student-docker-api/
+    ├── fastapi-app/   main.py, requirements.txt, Dockerfile, .dockerignore
+    ├── express-app/   server.js, package.json, Dockerfile, .dockerignore
+    ├── run-output.txt
+    └── README.md      # Build/run commands, results, problem and solution, exit answers
+</code></pre>
+<h2>Quick Start</h2>
+<pre><code class="language-bash">cd student-docker-api
+docker build -t student-api-fastapi:1.0 ./fastapi-app
+docker build -t student-api-express:1.0 ./express-app
+docker run -d --name student-fastapi -p 8000:8000 student-api-fastapi:1.0
+docker run -d --name student-express -p 3000:3000 student-api-express:1.0
+curl http://localhost:8000/health &amp;&amp; curl http://localhost:3000/health
+</code></pre>
+<h2>Related Docker Work</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../Docker%20Basic%20Commands/Report.html">Docker Basic Commands</a></td>
+<td>nginx container, custom image, export/restore</td>
+</tr>
+<tr>
+<td><a href="../Express.js%20Task/Report.html">Express.js Task</a></td>
+<td>Express app containerized and exported as a <code>.tar</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>Execution Screenshots</h2>
+<h3>FastAPI Main Code</h3>
+<p>FastAPI <code>main.py</code> in VS Code — Student CRUD API with SQLite, Pydantic models, and structured logging.</p>
+<p><img loading="lazy" alt="FastAPI Main Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2037-39_Docker_Deployment/screenshot/01-fastapi-main-code.png"></p>
+<h3>FastAPI Dockerfile</h3>
+<p>FastAPI <code>Dockerfile</code> in VS Code — multi-stage build with cached dependencies and non-root user.</p>
+<p><img loading="lazy" alt="FastAPI Dockerfile" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2037-39_Docker_Deployment/screenshot/02-fastapi-dockerfile.png"></p>
+<h3>Express Dockerfile</h3>
+<p>Express <code>Dockerfile</code> in VS Code — Node.js container with npm ci and production configuration.</p>
+<p><img loading="lazy" alt="Express Dockerfile" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2037-39_Docker_Deployment/screenshot/03-express-dockerfile.png"></p>
+<h3>Docker Run Output</h3>
+<p><code>run-output.txt</code> in VS Code — Docker build, run and curl test results for both containers.</p>
+<p><img loading="lazy" alt="Docker Run Output" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2037-39_Docker_Deployment/screenshot/04-docker-run-output.png"></p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Express.js%20Task/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">Task</span> Express.js Task – Containerized App</span></a>
+    <span class="pager-empty"></span>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%2037-39_Docker_Deployment/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

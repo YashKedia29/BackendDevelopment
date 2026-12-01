@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L05 · RESTful APIs with FastAPI — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Full CRUD for a Course resource with a department filter, Swagger UI and ReDoc, tested with pytest.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%205">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-1">Unit 1 · Introduction to Backend Development</a></nav>
+  <header class="report-head">
+    <p class="report-code">L05</p>
+    <h1>RESTful APIs with FastAPI</h1>
+    <p class="report-desc">Full CRUD for a Course resource with a department filter, Swagger UI and ReDoc, tested with pytest.</p>
+    <ul class="tags"><li>FastAPI</li><li>Swagger</li><li>pytest</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%205">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 1:</strong> Introduction to Backend Development</p>
+<hr>
+<h2>Objective</h2>
+<p>Build a complete CRUD API for a Course resource with automatic Swagger and ReDoc documentation.</p>
+<h2>Technologies</h2>
+<p>Python, FastAPI, uvicorn, pytest</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Lecture 5/
+├── main.py                 # Course API
+├── test_main.py            # 6 pytest tests
+├── requirements.txt        # fastapi, uvicorn
+├── requirements-dev.txt    # pytest, httpx
+└── screenshot/             # swagger-ui.png, redoc.png
+</code></pre>
+<h2>How to Run</h2>
+<pre><code class="language-bash">python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt -r requirements-dev.txt
+uvicorn main:app --reload        # http://127.0.0.1:8000/docs
+pytest -v
+</code></pre>
+<hr>
+<h2>Lab Exercise</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Requirement</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Course: <code>id, title, credits, department</code></td>
+<td>Pydantic <code>CourseCreate</code> / <code>Course</code> (title &gt;= 3 chars, credits 1–6)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Five CRUD operations</td>
+<td>GET all, GET by id, POST, PUT, DELETE</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Swagger UI + screenshot</td>
+<td><code>screenshot/swagger-ui.png</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>ReDoc</td>
+<td><code>screenshot/redoc.png</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Filter <code>GET /courses?department=CSE</code></td>
+<td>Optional, case-insensitive query parameter</td>
+</tr>
+</tbody>
+</table></div>
+<h2>REST Mapping</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Method</th>
+<th>URL</th>
+<th>Action</th>
+<th style="text-align: center;">Success</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td><code>/courses</code></td>
+<td>Read all (optional <code>?department=</code>)</td>
+<td style="text-align: center;">200</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td><code>/courses/{id}</code></td>
+<td>Read one</td>
+<td style="text-align: center;">200</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td><code>/courses</code></td>
+<td>Create</td>
+<td style="text-align: center;">201</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>PUT</code></td>
+<td><code>/courses/{id}</code></td>
+<td>Replace</td>
+<td style="text-align: center;">200</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>DELETE</code></td>
+<td><code>/courses/{id}</code></td>
+<td>Delete</td>
+<td style="text-align: center;">204</td>
+</tr>
+</tbody>
+</table></div>
+<p>Errors: unknown id returns 404; invalid body (e.g. <code>credits: 10</code>) returns 422.</p>
+<h2>Screenshots</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Swagger UI</th>
+<th style="text-align: center;">ReDoc</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%205/screenshot/swagger-ui.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%205/screenshot/redoc.png"></td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Lecture%204/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">L04</span> HTTP Requests, DevTools, curl, Postman &amp; fetch</span></a>
+    <a class="pager-next" href="../Lecture%206/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">L06</span> Sessions, Cookies &amp; State Management</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%205/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 · Django To-Do App (Task Tracker) — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Template inheritance, static files, CSRF-safe actions, Django Admin and 14 automated tests.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-15-Django-ToDo">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#labs">Laboratory Experiments</a></nav>
+  <header class="report-head">
+    <p class="report-code">15</p>
+    <h1>Django To-Do App (Task Tracker)</h1>
+    <p class="report-desc">Template inheritance, static files, CSRF-safe actions, Django Admin and 14 automated tests.</p>
+    <ul class="tags"><li>Django</li><li>SQLite</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-15-Django-ToDo">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Course:</strong> Backend Development (CSFS3008P) | <strong>Lab</strong></p>
+<hr>
+<h2>Objective</h2>
+<p>Build a branded, responsive task tracker with Django using template inheritance, static files, CSRF-safe actions and Django Admin.</p>
+<h2>Technologies</h2>
+<p>Python, Django, SQLite, uv</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Experiment-15-Django-ToDo/
+├── todo_project/          # settings.py, urls.py
+├── todo/
+│   ├── models.py          # Task(title, completed, created_at)
+│   ├── views.py           # task_list, add_task, toggle_task (POST), delete_task (POST)
+│   ├── urls.py            # Named routes
+│   ├── admin.py           # list_display, list_filter, search_fields, list_editable
+│   ├── tests.py           # 14 tests
+│   ├── templates/todo/    # base, header, footer, task_list, add_task
+│   └── static/todo/       # css/style.css, js/app.js, images/logo.svg
+└── screenshot/
+</code></pre>
+<h2>How to Run</h2>
+<p>Requires Python 3.12+ and <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+<pre><code class="language-bash">cp .env.example .env                       # Windows PowerShell: Copy-Item .env.example .env
+uv sync
+uv run python manage.py migrate
+uv run python manage.py createsuperuser
+uv run python manage.py runserver        # http://127.0.0.1:8000
+uv run python manage.py test todo        # 14 tests
+</code></pre>
+<p><code>.env</code> sets <code>DJANGO_DEBUG=True</code> for local development. Debug is off by default; with debug off, <code>DJANGO_SECRET_KEY</code> must be set (see <code>.env.example</code>) and <code>DJANGO_ALLOWED_HOSTS</code> lists the allowed host names.</p>
+<hr>
+<h2>Requirement Checklist</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>List / add / toggle / delete tasks, empty-list message</td>
+<td><code>views.py</code>, <code>{% empty %}</code> in <code>task_list.html</code></td>
+</tr>
+<tr>
+<td>Tasks survive a restart</td>
+<td>SQLite via the Django ORM</td>
+</tr>
+<tr>
+<td>CSRF + POST for every change</td>
+<td><code>{% csrf_token %}</code>, <code>@require_POST</code></td>
+</tr>
+<tr>
+<td>Admin with list display, filter and search</td>
+<td><code>admin.py</code></td>
+</tr>
+<tr>
+<td><code>base.html</code> with blocks + header/footer <code>{% include %}</code></td>
+<td><code>templates/todo/</code></td>
+</tr>
+<tr>
+<td>Named URLs with <code>{% url %}</code></td>
+<td>All templates</td>
+</tr>
+<tr>
+<td>Page-specific block</td>
+<td><code>extra_css</code> / <code>extra_js</code> — live character counter on Add Task</td>
+</tr>
+<tr>
+<td>Static CSS, JS and logo with <code>{% static %}</code></td>
+<td><code>base.html</code>, <code>header.html</code></td>
+</tr>
+<tr>
+<td>Responsive layout</td>
+<td><code>@media (max-width: 600px)</code></td>
+</tr>
+<tr>
+<td>JS enhancement</td>
+<td>Focus on input, delete confirmation, character counter</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Screenshots</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Home Page</th>
+<th style="text-align: center;">Add Task</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-15-Django-ToDo/screenshot/01-home-page.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-15-Django-ToDo/screenshot/02-add-task-page.png"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Django Admin</strong></td>
+<td style="text-align: center;"><strong>Task Operations</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-15-Django-ToDo/screenshot/03-django-admin.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-15-Django-ToDo/screenshot/04-task-operations.png"></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Tests (14 Passing)</h2>
+<p>Covers model creation, task list view, add/toggle/delete via POST, CSRF rejection on GET, empty-list message and admin registration.</p>
+<hr>
+<h2>Key Concepts</h2>
+<p><strong><code>admin.py</code> vs <code>apps.py</code>:</strong>
+<code>admin.py</code> registers models with the admin site and customises how they are listed. <code>apps.py</code> holds the app configuration (<code>TodoConfig</code>: name, <code>verbose_name</code>, <code>ready()</code>); it is not for model registration.</p>
+<p><strong><code>extends</code> vs <code>include</code>:</strong>
+<code>{% extends 'todo/base.html' %}</code> is inheritance — the page fills the blocks of one parent layout. <code>{% include 'todo/header.html' %}</code> is composition — it inserts a small reusable piece.</p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Experiment-13B-Mongo-Todo-JWT/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">13B</span> Registration, JWT Login &amp; Todo API</span></a>
+    <a class="pager-next" href="../MyNotes/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">Mid-Sem</span> My Notes (Mid-Semester Lab Exam)</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/lab/Experiment-15-Django-ToDo/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07–08 · ES6, DOM Manipulation &amp; Event Handling — Backend Development (CSFS3008P)</title>
+<meta name="description" content="ES6 feature demos, DOM/event demos and an interactive To-Do list using event delegation.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-07-08-ES6-DOM">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#labs">Laboratory Experiments</a></nav>
+  <header class="report-head">
+    <p class="report-code">07–08</p>
+    <h1>ES6, DOM Manipulation &amp; Event Handling</h1>
+    <p class="report-desc">ES6 feature demos, DOM/event demos and an interactive To-Do list using event delegation.</p>
+    <ul class="tags"><li>ES6</li><li>DOM</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-07-08-ES6-DOM">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Course:</strong> Backend Development (CSFS3008P) | <strong>Lab</strong></p>
+<hr>
+<h2>Objective</h2>
+<p>Demonstrate modern ES6 JavaScript features (Experiment 7) and DOM manipulation with event handling (Experiment 8), culminating in an interactive To-Do list.</p>
+<h2>Technologies</h2>
+<p>JavaScript (ES6+), HTML5, Node.js</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Experiment-07-08-ES6-DOM/
+├── es6-features.js     # let/const, arrow functions, template literals, destructuring,
+│                       # spread/rest, default params, classes, promises, async/await
+├── mathUtils.mjs       # ES6 module — named and default exports
+├── modules-demo.mjs    # ES6 module imports
+├── dom-events.html     # DOM and event demos (content, attributes, create/remove,
+│                       # mouse, keyboard, form submit, bubbling, stopPropagation)
+├── index.html          # Interactive To-Do list page
+├── app.js              # To-Do logic (class, spread, event delegation)
+└── output.txt          # Node.js output of the ES6 demos
+</code></pre>
+<h2>How to Run</h2>
+<pre><code class="language-bash">node es6-features.js
+node modules-demo.mjs
+</code></pre>
+<p>Open <code>dom-events.html</code> and <code>index.html</code> in a browser to test the DOM and To-Do features.</p>
+<hr>
+<h2>To-Do List Features</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Add task (button click or Enter key)</td>
+<td><code>addTask()</code> using the spread operator</td>
+</tr>
+<tr>
+<td>Toggle completed state</td>
+<td>Click a task to toggle <code>classList</code> via <code>map()</code></td>
+</tr>
+<tr>
+<td>Delete a task</td>
+<td><code>filter()</code> to remove by index</td>
+</tr>
+<tr>
+<td>Single event listener for all tasks</td>
+<td>Event delegation on the <code>&lt;ul&gt;</code> with <code>closest("li")</code></td>
+</tr>
+<tr>
+<td>Progress indicator</td>
+<td>Displays "1 of 2 tasks completed"</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>Key Concepts</h2>
+<ul>
+<li><strong><code>let</code> / <code>const</code></strong> are block-scoped; <code>const</code> prevents reassignment of the binding.</li>
+<li><strong>Event bubbling:</strong> events travel from the target element up through its parents; <code>stopPropagation()</code> halts this.</li>
+<li><strong>Event delegation:</strong> a single listener on a parent element handles events from all current and future children, reducing the number of listeners needed.</li>
+<li><strong>ES6 modules:</strong> <code>export</code> / <code>import</code> provide file-level encapsulation; Node.js uses <code>.mjs</code> extension or <code>"type": "module"</code> in <code>package.json</code>.</li>
+</ul>
+<hr>
+<h2>Execution Screenshots</h2>
+<h3>ES6 Features Code</h3>
+<p><code>es6-features.js</code> in VS Code — let/const, arrow functions, template literals, destructuring, spread/rest.</p>
+<p><img loading="lazy" alt="ES6 Features Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-07-08-ES6-DOM/screenshot/01-es6-features-code.png"></p>
+<h3>ES6 Features (continued)</h3>
+<p>Continued ES6 code — classes, enhanced object literals, Promises and async/await demonstrations.</p>
+<p><img loading="lazy" alt="ES6 Features (continued)" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-07-08-ES6-DOM/screenshot/02-es6-features-continued.png"></p>
+<h3>Todo App Code</h3>
+<p><code>app.js</code> in VS Code — interactive todo list built with ES6 classes, event delegation and DOM manipulation.</p>
+<p><img loading="lazy" alt="Todo App Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-07-08-ES6-DOM/screenshot/03-todo-app-code.png"></p>
+<h3>ES Modules Code</h3>
+<p><code>mathUtils.mjs</code> in VS Code — named and default exports for the ES modules demonstration.</p>
+<p><img loading="lazy" alt="ES Modules Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-07-08-ES6-DOM/screenshot/04-modules-code.png"></p>
+<h3>ES6 Output</h3>
+<p><code>output.txt</code> in VS Code — console output from all ES6 feature demonstrations and module imports.</p>
+<p><img loading="lazy" alt="ES6 Output" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-07-08-ES6-DOM/screenshot/05-es6-output.png"></p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Experiment-05-JavaScript/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">05</span> JavaScript Arrays, Objects &amp; Functions</span></a>
+    <a class="pager-next" href="../Experiment-12-Node-Express-EJS/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">12A</span> Node.js, npm, Express, nodemon &amp; EJS</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/lab/Experiment-07-08-ES6-DOM/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

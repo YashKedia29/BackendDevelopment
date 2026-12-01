@@ -1,0 +1,11 @@
+=== Exp 13A test (MongoDB via Mongoose) ===
+POST /signup yash -> [409] 
+POST /signup duplicate -> already exists [409] 
+POST /signup missing password -> are required [400] 
+POST /signup <script> username -> [409] 
+POST /login wrong pw -> Incorrect password [401] 
+POST /login unknown -> User not found [404] 
+POST /login operator injection -> User not found [404] 
+POST /login ok -> Login successful! Welcome back, yash [200] 
+GET /users -> Username:</strong> yash Username:</strong> &lt;script&gt;x&lt;/script&gt; 
+Stored password is a bcrypt hash -> yes

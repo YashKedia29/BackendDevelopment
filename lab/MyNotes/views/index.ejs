@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <div>
+            <p class="small-title">Backend Dev Lab</p>
+            <h1>My Notes</h1>
+            <p class="subtitle">Simple and Organised Notes</p>
+        </div>
+
+        <a href="/notes/new" class="button">+ Add Note</a>
+    </div>
+
+    <% if (error) { %>
+        <div class="error"><%= error %></div>
+    <% } %>
+
+    <div class="heading">
+        <h2>All Notes</h2>
+        <span><%= notes.length %> notes</span>
+    </div>
+
+    <% if (notes.length == 0) { %>
+
+        <div class="empty">
+            <div class="icon">📝</div>
+            <h3>No notes yet</h3>
+            <p>Add your first note.</p>
+            <a href="/notes/new" class="button">Add Note</a>
+        </div>
+
+    <% } else { %>
+
+        <div class="notes">
+
+            <% notes.forEach(note => { %>
+
+                <div class="note">
+
+                    <div class="note-header">
+                        <span class="category"><%= note.category %></span>
+                        <span class="date">
+                            <%= new Date(note.created_at).toLocaleDateString() %>
+                        </span>
+                    </div>
+
+                    <h3><%= note.title %></h3>
+
+                    <p><%= note.content %></p>
+
+                    <div class="actions">
+
+                        <a href="/notes/<%= note.id %>/edit" class="edit">
+                            Edit
+                        </a>
+
+                        <form action="/notes/<%= note.id %>/delete" method="POST">
+                            <button type="submit" class="delete">
+                                Delete
+                            </button>
+                        </form>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    <% } %>
+
+</div>
+
+</body>
+</html>

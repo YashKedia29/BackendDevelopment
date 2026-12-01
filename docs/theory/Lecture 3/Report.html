@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L03 · Setting Up the Backend Environment — Backend Development (CSFS3008P)</title>
+<meta name="description" content="The same Student API built with Express (routes, JSON, HTML, EJS) and Flask, plus a branch filter and POST route.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%203">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-1">Unit 1 · Introduction to Backend Development</a></nav>
+  <header class="report-head">
+    <p class="report-code">L03</p>
+    <h1>Setting Up the Backend Environment</h1>
+    <p class="report-desc">The same Student API built with Express (routes, JSON, HTML, EJS) and Flask, plus a branch filter and POST route.</p>
+    <ul class="tags"><li>Express</li><li>EJS</li><li>Flask</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%203">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 1:</strong> Introduction to Backend Development</p>
+<hr>
+<h2>Objective</h2>
+<p>Build the same small Student API twice — with Express and with Flask — from "Hello World" to JSON and templates.</p>
+<h2>Technologies</h2>
+<p>Node.js, Express.js, EJS, Python, Flask</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Lecture 3/
+├── express-demo/
+│   ├── server.js          # Tasks 1–5 + /students/branch/:branch
+│   └── views/             # home.ejs, students.ejs
+├── flask-demo/
+│   ├── app.py             # Tasks 6–7 + POST /students
+│   └── requirements.txt
+└── test-output.txt        # curl results for both servers
+</code></pre>
+<h2>How to Run</h2>
+<pre><code class="language-bash"># Express
+cd express-demo
+npm install
+node server.js                   # http://localhost:3000
+
+# Flask
+cd flask-demo
+python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt
+python app.py                    # http://localhost:5000
+</code></pre>
+<hr>
+<h2>Hands-on Tasks</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Task</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Hello world server</td>
+<td><code>express-demo/server.js</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Multiple routes</td>
+<td><code>/</code>, <code>/students</code>, <code>/students/:id</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Returning JSON</td>
+<td><code>GET /students</code>, <code>GET /students/:id</code> (404 JSON error)</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>HTML responses</td>
+<td><code>GET /html/students</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>EJS templating</td>
+<td><code>GET /view/students</code> with <code>views/students.ejs</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td>Flask hello world</td>
+<td><code>flask-demo/app.py</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td>Flask routes + JSON</td>
+<td><code>/students</code>, <code>/students/&lt;int:id&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td>Browser DevTools</td>
+<td>Network tab: request method, status, headers, body</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Lab Exercise</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Requirement</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Install Node.js, npm, Python, venv, VS Code</td>
+<td>Done</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Complete all eight tasks</td>
+<td>Done</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td><code>GET /students/branch/:branch</code></td>
+<td><code>/students/branch/CSE</code> returns Aarav, Kabir; unknown branch returns 404</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Flask <code>POST /students</code></td>
+<td>201 with the new student; 400 if fields are missing</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>DevTools screenshot of one API call</td>
+<td>Open <code>http://localhost:3000/students</code>, F12, Network</td>
+</tr>
+</tbody>
+</table></div>
+<p>All routes tested with curl: <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%203/test-output.txt">test-output.txt</a></p>
+<h2>Key Concept</h2>
+<p><code>/students/branch/:branch</code> is declared before <code>/students/:id</code> because Express matches routes in order — otherwise <code>branch</code> would be treated as an id.</p>
+<hr>
+<h2>Execution Screenshots</h2>
+<h3>Express Server Code</h3>
+<p>Express <code>server.js</code> open in VS Code — route definitions for JSON API, HTML responses, and EJS template rendering.</p>
+<p><img loading="lazy" alt="Express Server Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%203/screenshot/01-express-server-code.png"></p>
+<h3>Express Routes (continued)</h3>
+<p>More Express routes: branch filter, 404 handling, and <code>app.listen()</code> on port 3000.</p>
+<p><img loading="lazy" alt="Express Routes (continued)" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%203/screenshot/02-express-routes-code.png"></p>
+<h3>Flask Application Code</h3>
+<p>Flask <code>app.py</code> open in VS Code — equivalent REST endpoints with <code>@app.route</code> decorators.</p>
+<p><img loading="lazy" alt="Flask Application Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%203/screenshot/03-flask-app-code.png"></p>
+<h3>Test Output</h3>
+<p>Test results from <code>test-output.txt</code> showing curl responses from both Express and Flask servers.</p>
+<p><img loading="lazy" alt="Test Output" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%203/screenshot/04-test-output.png"></p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <span class="pager-empty"></span>
+    <a class="pager-next" href="../Lecture%204/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">L04</span> HTTP Requests, DevTools, curl, Postman &amp; fetch</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%203/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

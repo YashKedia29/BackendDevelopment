@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L25 · Introduction to Express.js — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Project setup for the Student Management System – app.js answering “API is running”.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2025_Express">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-3">Unit 3 · Backend Frameworks</a></nav>
+  <header class="report-head">
+    <p class="report-code">L25</p>
+    <h1>Introduction to Express.js</h1>
+    <p class="report-desc">Project setup for the Student Management System – app.js answering “API is running”.</p>
+    <ul class="tags"><li>Express</li><li>nodemon</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2025_Express">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 3:</strong> Backend Frameworks</p>
+<hr>
+<h2>Objective</h2>
+<p>Set up an Express project and an <code>app.js</code> that answers "API is running" on <code>/</code>.</p>
+<h2>Technologies</h2>
+<p>Node.js, Express.js, nodemon</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Lecture 25_Express/
+├── app.js            # Express server
+├── package.json      # scripts: start, dev
+└── test-output.txt   # curl result
+</code></pre>
+<h2>How to Run</h2>
+<pre><code class="language-bash">npm install
+npm start        # node app.js
+npm run dev      # nodemon app.js — auto-restart on changes
+</code></pre>
+<hr>
+<h2>Assessment Criteria</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Environment setup — correct <code>package.json</code></td>
+<td>name, <code>main: app.js</code>, scripts <code>start</code>/<code>dev</code>, <code>express</code> dependency, <code>nodemon</code> dev dependency</td>
+</tr>
+<tr>
+<td>Server listens and responds to <code>/</code></td>
+<td><code>HTTP/1.1 200 OK</code> with body <code>API is running</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>Execution Screenshots</h2>
+<h3>Express App Code</h3>
+<p><code>app.js</code> in VS Code — Express server setup with middleware and route configuration.</p>
+<p><img loading="lazy" alt="Express App Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2025_Express/screenshot/01-express-app-code.png"></p>
+<h3>Test Output</h3>
+<p><code>test-output.txt</code> in VS Code — server startup confirmation and curl response showing <code>API is running</code>.</p>
+<p><img loading="lazy" alt="Test Output" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2025_Express/screenshot/02-test-output.png"></p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Lecture%2019_RESTful_APIs/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">L19</span> Implementing RESTful APIs</span></a>
+    <a class="pager-next" href="../Lecture%2026_Django_Framework/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">L26</span> Django Framework (with L27–L31 features)</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%2025_Express/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L06 · Sessions, Cookies &amp; State Management — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Notes on stateless HTTP, cookies, sessions and JWT – practical work is Lab Experiment 12B.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%206">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-1">Unit 1 · Introduction to Backend Development</a></nav>
+  <header class="report-head">
+    <p class="report-code">L06</p>
+    <h1>Sessions, Cookies &amp; State Management</h1>
+    <p class="report-desc">Notes on stateless HTTP, cookies, sessions and JWT – practical work is Lab Experiment 12B.</p>
+    <ul class="tags"><li>Sessions</li><li>Cookies</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%206">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 1:</strong> Introduction to Backend Development</p>
+<hr>
+<h2>Objective</h2>
+<p>Understand how HTTP remains stateless and how sessions, cookies and tokens let a server "remember" a user.</p>
+<p>This lecture has no separate lab exercise — the hands-on work is in <a href="../../lab/Experiment-12B-Sessions-Cookies/Report.html">Lab Experiment 12B</a>.</p>
+<hr>
+<h2>Key Concepts</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Stateless HTTP</strong></td>
+<td>Every request is independent; the server does not remember the previous one</td>
+</tr>
+<tr>
+<td><strong>Cookie</strong></td>
+<td>Small key-value data stored by the browser and sent with every request (<code>Set-Cookie</code> / <code>Cookie</code>)</td>
+</tr>
+<tr>
+<td><strong>Session</strong></td>
+<td>Data stored on the server; the browser only keeps a session id cookie</td>
+</tr>
+<tr>
+<td><strong>Token (JWT)</strong></td>
+<td>Signed data kept by the client; the server verifies it instead of storing a session</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Cookie Attributes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HttpOnly</code></td>
+<td>JavaScript cannot read it — protects against XSS</td>
+</tr>
+<tr>
+<td><code>Secure</code></td>
+<td>Sent only over HTTPS</td>
+</tr>
+<tr>
+<td><code>SameSite</code></td>
+<td>Limits cross-site sending — protects against CSRF</td>
+</tr>
+<tr>
+<td><code>Max-Age</code> / <code>Expires</code></td>
+<td>Lifetime; without it the cookie ends with the browser session</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Session vs Cookie vs JWT</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Session</th>
+<th>Cookie (data)</th>
+<th>JWT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stored on</td>
+<td>Server</td>
+<td>Browser</td>
+<td>Client</td>
+</tr>
+<tr>
+<td>Scales to many servers</td>
+<td>Needs a shared store (Redis)</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Easy logout / revoke</td>
+<td>Yes (destroy session)</td>
+<td>Yes (clear cookie)</td>
+<td>No (needs a block-list or short expiry)</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Login state</td>
+<td>Preferences (theme)</td>
+<td>APIs, mobile apps</td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Lecture%205/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">L05</span> RESTful APIs with FastAPI</span></a>
+    <a class="pager-next" href="../Lecture%207/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">L07</span> localStorage, sessionStorage &amp; JSON</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%206/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

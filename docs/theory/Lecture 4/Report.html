@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L04 · HTTP Requests, DevTools, curl, Postman &amp; fetch — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Inspecting requests with curl -v, a Postman collection and a fetch() script that filters CSE students.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%204">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-1">Unit 1 · Introduction to Backend Development</a></nav>
+  <header class="report-head">
+    <p class="report-code">L04</p>
+    <h1>HTTP Requests, DevTools, curl, Postman &amp; fetch</h1>
+    <p class="report-desc">Inspecting requests with curl -v, a Postman collection and a fetch() script that filters CSE students.</p>
+    <ul class="tags"><li>HTTP</li><li>curl</li><li>Postman</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%204">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 1:</strong> Introduction to Backend Development</p>
+<hr>
+<h2>Objective</h2>
+<p>Inspect the same HTTP request with four different tools: browser DevTools, curl, Postman and <code>fetch()</code>.</p>
+<h2>Technologies</h2>
+<p>HTTP, curl, Postman, JavaScript fetch API</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Lecture 4/
+├── fetch-students.js                    # fetch() + client-side filter for CSE
+├── Student-API.postman_collection.json  # Import into Postman
+└── curl-output.txt                      # curl and curl -v results
+</code></pre>
+<h2>How to Run</h2>
+<pre><code class="language-bash"># Start the Lecture 3 servers first, then:
+node fetch-students.js
+curl http://localhost:3000/students/3
+curl -v http://localhost:3000/students
+</code></pre>
+<p>Postman: <strong>File, Import</strong>, select <code>Student-API.postman_collection.json</code>.</p>
+<hr>
+<h2>Lab Exercise</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Requirement</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>DevTools screenshot of <code>GET /students</code></td>
+<td>Capture in the browser (F12, Network)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>curl <code>/students/3</code> and verify</td>
+<td><code>{"id":3,"name":"Rohan","branch":"IT"}</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Postman request to Flask, saved in a collection</td>
+<td><code>Student-API.postman_collection.json</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td><code>fetch()</code> all students, filter CSE in the client</td>
+<td>2 students: Aarav, Kabir</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td><code>curl -v</code> — Express response headers</td>
+<td>See table below</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Express Response Headers (<code>curl -v</code>)</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Header</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>HTTP/1.1 200 OK</code></td>
+<td>Status line</td>
+</tr>
+<tr>
+<td><code>X-Powered-By: Express</code></td>
+<td>Framework name (disable in production with <code>app.disable('x-powered-by')</code>)</td>
+</tr>
+<tr>
+<td><code>Content-Type: application/json; charset=utf-8</code></td>
+<td>Set by <code>res.json()</code></td>
+</tr>
+<tr>
+<td><code>Content-Length: 155</code></td>
+<td>Body size in bytes</td>
+</tr>
+<tr>
+<td><code>ETag: W/"9b-…"</code></td>
+<td>Version tag for caching (304 Not Modified)</td>
+</tr>
+<tr>
+<td><code>Connection: keep-alive</code></td>
+<td>The TCP connection is reused</td>
+</tr>
+</tbody>
+</table></div>
+<p>Flask answers with <code>Server: Werkzeug/3.1.9</code> and <code>Connection: close</code> — same HTTP structure, different server. HTTP is a protocol, independent of the framework.</p>
+<h2>Anatomy of an HTTP Exchange</h2>
+<pre><code>GET /students HTTP/1.1          &lt;- method, path, version
+Host: localhost:3000            &lt;- headers
+Accept: */*
+                                &lt;- blank line (+ optional body)
+
+HTTP/1.1 200 OK                 &lt;- version, status code, reason
+Content-Type: application/json  &lt;- headers
+                                &lt;- blank line
+[{&quot;id&quot;:1, ...}]                 &lt;- body
+</code></pre>
+<hr>
+<h2>Execution Screenshots</h2>
+<h3>Fetch Students Code</h3>
+<p><code>fetch-students.js</code> open in VS Code — uses <code>fetch()</code> to call the Express API and display students in a formatted table.</p>
+<p><img loading="lazy" alt="Fetch Students Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%204/screenshot/01-fetch-students-code.png"></p>
+<h3>curl Output</h3>
+<p><code>curl-output.txt</code> in VS Code — raw HTTP responses from <code>curl</code> commands against the Express server.</p>
+<p><img loading="lazy" alt="curl Output" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%204/screenshot/02-curl-output.png"></p>
+<h3>curl Verbose Output</h3>
+<p>Continued curl output showing verbose <code>-v</code> headers: request/response headers, status codes, and content types.</p>
+<p><img loading="lazy" alt="curl Verbose Output" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%204/screenshot/03-curl-verbose-output.png"></p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Lecture%203/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">L03</span> Setting Up the Backend Environment</span></a>
+    <a class="pager-next" href="../Lecture%205/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">L05</span> RESTful APIs with FastAPI</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%204/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

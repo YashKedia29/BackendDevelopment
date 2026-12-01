@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13B · Registration, JWT Login &amp; Todo API — Backend Development (CSFS3008P)</title>
+<meta name="description" content="REST API with hashed passwords, JWT authentication middleware and per-user todo CRUD.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-13B-Mongo-Todo-JWT">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#labs">Laboratory Experiments</a></nav>
+  <header class="report-head">
+    <p class="report-code">13B</p>
+    <h1>Registration, JWT Login &amp; Todo API</h1>
+    <p class="report-desc">REST API with hashed passwords, JWT authentication middleware and per-user todo CRUD.</p>
+    <ul class="tags"><li>MongoDB</li><li>JWT</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-13B-Mongo-Todo-JWT">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Course:</strong> Backend Development (CSFS3008P) | <strong>Lab</strong></p>
+<hr>
+<h2>Objective</h2>
+<p>Build a REST API where each user registers, logs in with a JWT and manages only their own todos.</p>
+<h2>Technologies</h2>
+<p>Node.js, Express.js, MongoDB, Mongoose, bcrypt, JSON Web Tokens</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Experiment-13B-Mongo-Todo-JWT/
+├── config/db.js          # mongoose.connect()
+├── models/User.js        # Validation + bcrypt pre('save') + comparePassword()
+├── models/Todo.js        # Todo belongs to a user, priority enum
+├── middleware/auth.js     # Verifies &quot;Authorization: Bearer &lt;JWT&gt;&quot;
+├── routes/auth.js        # register, login, me
+├── routes/todos.js       # Todo CRUD
+├── server.js
+├── .env.example          # Copy to .env (ignored by Git)
+└── test-output.txt
+</code></pre>
+<h2>How to Run</h2>
+<pre><code class="language-bash">npm install
+copy .env.example .env     # set MONGODB_URI and JWT_SECRET
+npm run dev                # nodemon server.js
+</code></pre>
+<hr>
+<h2>API Endpoints</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Method</th>
+<th>Endpoint</th>
+<th style="text-align: center;">Auth</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td><code>/api/auth/register</code></td>
+<td style="text-align: center;">—</td>
+<td>Create user (password hashed), returns JWT</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td><code>/api/auth/login</code></td>
+<td style="text-align: center;">—</td>
+<td>Returns JWT (valid 1 day)</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td><code>/api/auth/me</code></td>
+<td style="text-align: center;">Yes</td>
+<td>Current user, without password</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td><code>/api/todos?completed=true</code></td>
+<td style="text-align: center;">Yes</td>
+<td>List own todos</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td><code>/api/todos</code></td>
+<td style="text-align: center;">Yes</td>
+<td>Create todo</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td><code>/api/todos/:id</code></td>
+<td style="text-align: center;">Yes</td>
+<td>Read own todo</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>PUT</code></td>
+<td><code>/api/todos/:id</code></td>
+<td style="text-align: center;">Yes</td>
+<td>Update own todo</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>DELETE</code></td>
+<td><code>/api/todos/:id</code></td>
+<td style="text-align: center;">Yes</td>
+<td>Delete own todo</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Test Results</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Register</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Validation (short username, bad email, short password)</td>
+<td>400</td>
+</tr>
+<tr>
+<td>Wrong password</td>
+<td>401</td>
+</tr>
+<tr>
+<td>No token</td>
+<td>401</td>
+</tr>
+<tr>
+<td>Create, invalid enum, list, update, filter, delete</td>
+<td>Pass</td>
+</tr>
+<tr>
+<td>Deleted todo</td>
+<td>404</td>
+</tr>
+<tr>
+<td><code>/me</code> hides the password hash</td>
+<td>Pass</td>
+</tr>
+</tbody>
+</table></div>
+<p>Full output: <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/lab/Experiment-13B-Mongo-Todo-JWT/test-output.txt">test-output.txt</a></p>
+<hr>
+<h2>Key Concepts</h2>
+<ul>
+<li><strong>bcrypt</strong> — one-way salted hash; plain passwords are never stored or compared directly.</li>
+<li><strong>JWT</strong> — signed <code>header.payload.signature</code>; the server verifies it with <code>JWT_SECRET</code> without needing session storage (stateless).</li>
+<li>Every todo query includes <code>user: req.user._id</code>, so users cannot see or delete others' todos.</li>
+</ul>
+<hr>
+<h2>Execution Screenshots</h2>
+<h3>Server Code</h3>
+<p><code>server.js</code> in VS Code — Express app with MongoDB connection, JWT auth middleware and route mounting.</p>
+<p><img loading="lazy" alt="Server Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-13B-Mongo-Todo-JWT/screenshot/01-server-code.png"></p>
+<h3>User Model Code</h3>
+<p><code>models/User.js</code> in VS Code — Mongoose schema with bcrypt pre-save hook and <code>comparePassword()</code> method.</p>
+<p><img loading="lazy" alt="User Model Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-13B-Mongo-Todo-JWT/screenshot/02-user-model-code.png"></p>
+<h3>Auth Middleware Code</h3>
+<p><code>middleware/auth.js</code> in VS Code — JWT verification, Bearer token extraction and <code>req.user</code> injection.</p>
+<p><img loading="lazy" alt="Auth Middleware Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-13B-Mongo-Todo-JWT/screenshot/03-auth-middleware-code.png"></p>
+<h3>Test Output</h3>
+<p><code>test-output.txt</code> in VS Code — full test suite results: registration, login, CRUD, validation and security checks.</p>
+<p><img loading="lazy" alt="Test Output" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-13B-Mongo-Todo-JWT/screenshot/04-test-output.png"></p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Experiment-13A-Mongoose/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">13A</span> MongoDB + Mongoose Registration &amp; Login</span></a>
+    <a class="pager-next" href="../Experiment-15-Django-ToDo/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">15</span> Django To-Do App (Task Tracker)</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/lab/Experiment-13B-Mongo-Todo-JWT/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

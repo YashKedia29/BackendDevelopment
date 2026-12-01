@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Note</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/" class="back">← Back to notes</a>
+
+    <div class="form-box">
+
+        <p class="small-title">CREATE NOTE</p>
+
+        <h1>Add a Note</h1>
+
+        <p class="subtitle">Enter your note details below.</p>
+
+        <% if (error) { %>
+            <div class="error"><%= error %></div>
+        <% } %>
+
+        <form action="/notes" method="POST">
+
+            <label>Title</label>
+            <input
+                type="text"
+                name="title"
+                placeholder="Enter title"
+                value="<%= note.title %>"
+                required
+            >
+
+            <label>Content</label>
+            <textarea
+                name="content"
+                rows="7"
+                placeholder="Write your note..."
+                required
+            ><%= note.content %></textarea>
+
+            <label>Category</label>
+            <input
+                type="text"
+                name="category"
+                placeholder="e.g. Study"
+                value="<%= note.category %>"
+            >
+
+            <div class="form-buttons">
+                <a href="/" class="cancel">Cancel</a>
+                <button type="submit" class="button">Save Note</button>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

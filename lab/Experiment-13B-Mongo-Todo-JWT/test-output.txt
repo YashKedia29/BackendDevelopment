@@ -1,0 +1,25 @@
+=== Exp 13B API test ===
+1) register:
+{"success":false,"message":"User already exists"}
+2) register invalid:
+{"success":false,"message":"Username must be at least 3 characters, Please enter a valid email, Password must be at least 6 characters"} [400]
+3) login wrong:
+{"success":false,"message":"Invalid credentials"} [401]
+4) login ok, token length 176
+5) todos without token:
+{"success":false,"message":"No token, authorization denied"} [401]
+6) created todo 6b0e5972312296ec96c32d8e
+7) invalid priority:
+{"success":false,"message":"`urgent` is not a valid enum value for path `priority`."} [400]
+8) list:
+{"success":true,"count":1,"todos":[{"_id":"6b0e5972312296ec96c32d8e","user":"6b0e5917e8ecd4eb9b05c279","title":"Finish Exp 13B","completed":false,"priority":"high","createdAt":"2026-12-01T05:21:54.468Z","updatedAt":"2026-12-01T05:21:54.468Z","__v":0}]} [200]
+9) update:
+{"success":true,"message":"Todo updated successfully","todo":{"_id":"6b0e5972312296ec96c32d8e","user":"6b0e5917e8ecd4eb9b05c279","title":"Finish Exp 13B","completed":true,"priority":"high","createdAt":"2026-12-01T05:21:54.468Z","updatedAt":"2026-12-01T05:21:54.765Z","__v":0}} [200]
+10) filter completed=true count:
+1
+11) delete:
+{"success":true,"message":"Todo deleted successfully"} [200]
+12) get deleted:
+{"success":false,"message":"Todo not found"} [404]
+13) /me (password field hidden):
+{"success":true,"user":{"_id":"6b0e5917e8ecd4eb9b05c279","username":"yash","email":"yash@example.com","createdAt":"2026-12-01T05:20:23.222Z","updatedAt":"2026-12-01T05:20:23.222Z","__v":0}} [200]

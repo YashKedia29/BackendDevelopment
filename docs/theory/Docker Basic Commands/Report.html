@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docker · Docker Basic Commands — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Running nginx, building a custom image from a Dockerfile, and exporting / restoring images.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Docker%20Basic%20Commands">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-4">Unit 4 · Deployment, CI/CD and Scaling</a></nav>
+  <header class="report-head">
+    <p class="report-code">Docker</p>
+    <h1>Docker Basic Commands</h1>
+    <p class="report-desc">Running nginx, building a custom image from a Dockerfile, and exporting / restoring images.</p>
+    <ul class="tags"><li>Docker</li><li>nginx</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Docker%20Basic%20Commands">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 4:</strong> Deployment, CI/CD and Scaling</p>
+<hr>
+<h2>Objective</h2>
+<p>First steps with Docker: running containers, writing a Dockerfile and moving images between machines.</p>
+<h2>Technologies</h2>
+<p>Docker, nginx, Ubuntu</p>
+<hr>
+<h2>Steps Performed</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Step</th>
+<th>Example Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Run an nginx container and open it in the browser</td>
+<td><code>docker run -d -p 8080:80 nginx</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Serve a custom HTML page</td>
+<td>Create <code>index.html</code>, copy it into the container</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Write a Dockerfile</td>
+<td><code>FROM nginx</code> + <code>COPY index.html /usr/share/nginx/html/</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Build and run the custom image</td>
+<td><code>docker build -t my-custom-nginx:v1 .</code> then <code>docker run</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Export the image to a file</td>
+<td><code>docker save -o my-custom-nginx.tar my-custom-nginx:v1</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td>Restore the image and run it again</td>
+<td><code>docker load -i my-custom-nginx.tar</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Screenshots</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">nginx Output</th>
+<th style="text-align: center;">Custom HTML File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Docker%20Basic%20Commands/screenshot/01_docker_nginx_output.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Docker%20Basic%20Commands/screenshot/02_docker_html_file.png"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Dockerfile Created</strong></td>
+<td style="text-align: center;"><strong>Custom Image Output</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Docker%20Basic%20Commands/screenshot/03_dockerfile_created.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Docker%20Basic%20Commands/screenshot/04_docker_custom_image_output.png"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Image Export</strong></td>
+<td style="text-align: center;"><strong>Image Restore</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Docker%20Basic%20Commands/screenshot/05_docker_image_export.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Docker%20Basic%20Commands/screenshot/06_docker_image_restore_output.png"></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Command Cheat Sheet</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>docker ps</code> / <code>docker ps -a</code></td>
+<td>Running / all containers</td>
+</tr>
+<tr>
+<td><code>docker images</code></td>
+<td>Local images</td>
+</tr>
+<tr>
+<td><code>docker logs &lt;name&gt;</code></td>
+<td>Container output</td>
+</tr>
+<tr>
+<td><code>docker exec -it &lt;name&gt; sh</code></td>
+<td>Shell inside a running container</td>
+</tr>
+<tr>
+<td><code>docker start -ai &lt;name&gt;</code></td>
+<td>Re-attach to a stopped container</td>
+</tr>
+<tr>
+<td><code>docker commit &lt;name&gt; &lt;image&gt;</code></td>
+<td>Save container changes as a new image</td>
+</tr>
+<tr>
+<td><code>docker stop</code> / <code>docker rm</code> / <code>docker rmi</code></td>
+<td>Stop / remove container / remove image</td>
+</tr>
+<tr>
+<td><code>docker save</code> / <code>docker load</code></td>
+<td>Export / import an image as a <code>.tar</code> file</td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Lecture%2029_Django_Testing_Debugging/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">L29</span> Testing &amp; Debugging Django</span></a>
+    <a class="pager-next" href="../Express.js%20Task/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">Task</span> Express.js Task – Containerized App</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Docker%20Basic%20Commands/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

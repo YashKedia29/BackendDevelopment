@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L07 · localStorage, sessionStorage &amp; JSON — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Web Storage exercises and the JSON stringify/parse problem; the final task is Assignment I.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%207">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-1">Unit 1 · Introduction to Backend Development</a></nav>
+  <header class="report-head">
+    <p class="report-code">L07</p>
+    <h1>localStorage, sessionStorage &amp; JSON</h1>
+    <p class="report-desc">Web Storage exercises and the JSON stringify/parse problem; the final task is Assignment I.</p>
+    <ul class="tags"><li>JavaScript</li><li>Web Storage</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%207">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 1:</strong> Introduction to Backend Development</p>
+<hr>
+<h2>Objective</h2>
+<p>Store data in the browser using the Web Storage API and understand why objects must be converted to JSON first.</p>
+<p>The final task (Notes App) became <a href="../Assignment/Assignment%201/Report.html">Assignment 1</a>.</p>
+<hr>
+<h2>Exercise 2.1 — localStorage</h2>
+<ol>
+<li><code>localStorage.setItem("favColor", "blue")</code> then <code>getItem("favColor")</code> returns <code>"blue"</code>.</li>
+<li>DevTools, Application, Local Storage shows <code>favColor = blue</code>.</li>
+<li>After <code>clear()</code> and a refresh the key is gone (<code>getItem</code> returns <code>null</code>).</li>
+</ol>
+<h2>Exercise 3.1 — "The Disappearing Act" (sessionStorage)</h2>
+<ul>
+<li><code>sessionStorage.setItem("tempData", "hello")</code> then <code>getItem</code> returns <code>"hello"</code>.</li>
+<li>After closing the tab and reopening, <code>getItem("tempData")</code> returns <code>null</code>.</li>
+<li>The same steps with localStorage keep the value.</li>
+</ul>
+<h2>The JSON Problem</h2>
+<pre><code class="language-js">localStorage.setItem(&quot;user&quot;, { name: &quot;Alice&quot; });       // stores &quot;[object Object]&quot;
+localStorage.setItem(&quot;user&quot;, JSON.stringify(user));    // stores '{&quot;name&quot;:&quot;Alice&quot;}'
+const user = JSON.parse(localStorage.getItem(&quot;user&quot;)); // back to an object
+</code></pre>
+<h2>Comparison</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>localStorage</th>
+<th>sessionStorage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lifetime</td>
+<td>Until deleted</td>
+<td>Until the tab is closed</td>
+</tr>
+<tr>
+<td>Scope</td>
+<td>All tabs of the same origin</td>
+<td>One tab</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>~5–10 MB</td>
+<td>~5–10 MB</td>
+</tr>
+<tr>
+<td>Stores</td>
+<td>Strings only</td>
+<td>Strings only</td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Lecture%206/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">L06</span> Sessions, Cookies &amp; State Management</span></a>
+    <a class="pager-next" href="../Lecture%208/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">L08</span> Server-Side Rendering &amp; Templating</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%207/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

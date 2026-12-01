@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L19 · Implementing RESTful APIs — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Student Management API with CRUD, filters, pagination, courses, nested enrollments and 404/409/422 errors.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2019_RESTful_APIs">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-2">Unit 2 · Databases and RESTful APIs</a></nav>
+  <header class="report-head">
+    <p class="report-code">L19</p>
+    <h1>Implementing RESTful APIs</h1>
+    <p class="report-desc">Student Management API with CRUD, filters, pagination, courses, nested enrollments and 404/409/422 errors.</p>
+    <ul class="tags"><li>FastAPI</li><li>SQLAlchemy</li><li>SQLite</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2019_RESTful_APIs">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 2:</strong> Databases and RESTful APIs</p>
+<hr>
+<h2>Objective</h2>
+<p>Build a full CRUD API with filtering, pagination, courses and nested enrollments using FastAPI and SQLAlchemy.</p>
+<h2>Technologies</h2>
+<p>Python, FastAPI, SQLAlchemy, SQLite, Postman</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Lecture 19_RESTful_APIs/
+├── database.py        # engine, SessionLocal, get_db()
+├── models.py          # Department, Student, Course, Enrollment
+├── schemas.py         # Pydantic request / response models
+├── main.py            # All endpoints
+├── test_main.py       # 8 tests (in-memory database)
+├── Student-API.postman_collection.json
+├── curl-demo.txt      # Example requests and responses
+└── screenshot/swagger-ui.png
+</code></pre>
+<h2>How to Run</h2>
+<pre><code class="language-bash">python -m venv venv
+venv\Scripts\activate
+pip install -r requirements.txt -r requirements-dev.txt
+uvicorn main:app --reload      # creates students.db (ignored by Git)
+pytest -v
+</code></pre>
+<hr>
+<h2>Lab Exercise</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Requirement</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Complete student CRUD</td>
+<td>GET, GET /{id}, POST, PUT, PATCH, DELETE</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Filtering</td>
+<td><code>?branch=CSE</code>, <code>?department_id=1</code>, <code>?search=</code> (name or email)</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Pagination metadata</td>
+<td><code>data, total, page, limit, total_pages</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td><code>POST /courses</code> + Postman</td>
+<td>Endpoint + <code>Student-API.postman_collection.json</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Nested enrollments</td>
+<td><code>GET/POST /students/{id}/enrollments</code>, <code>DELETE .../enrollments/{course_id}</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td>Error handling</td>
+<td>404 missing, 409 duplicate, 422 invalid data</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td>Swagger UI docs</td>
+<td>Endpoints grouped by tags</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Data Model</h2>
+<pre><code>Department 1 --&lt; Student 1 --&lt; Enrollment &gt;-- 1 Course &gt;-- 1 Department
+</code></pre>
+<p>Deleting a student also deletes their enrollments (<code>cascade="all, delete-orphan"</code>).</p>
+<h2>Status Codes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Code</th>
+<th>When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">200</td>
+<td>Successful GET / PUT / PATCH</td>
+</tr>
+<tr>
+<td style="text-align: center;">201</td>
+<td>Resource created</td>
+</tr>
+<tr>
+<td style="text-align: center;">204</td>
+<td>Deleted</td>
+</tr>
+<tr>
+<td style="text-align: center;">404</td>
+<td>ID does not exist</td>
+</tr>
+<tr>
+<td style="text-align: center;">409</td>
+<td>Duplicate email, course id or enrollment</td>
+</tr>
+<tr>
+<td style="text-align: center;">422</td>
+<td>Invalid body or query</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Swagger UI</h2>
+<p><img loading="lazy" alt="Swagger UI" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2019_RESTful_APIs/screenshot/swagger-ui.png"></p>
+<hr>
+<h2>Execution Screenshots</h2>
+<p><strong>Student Management API Swagger documentation</strong></p>
+<p><img loading="lazy" alt="Student Management API Swagger documentation" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2019_RESTful_APIs/screenshot/swagger-ui.png"></p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Lecture%2015/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">L15</span> Data Modeling</span></a>
+    <a class="pager-next" href="../Lecture%2025_Express/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">L25</span> Introduction to Express.js</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%2019_RESTful_APIs/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

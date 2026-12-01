@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L15 · Data Modeling — Backend Development (CSFS3008P)</title>
+<meta name="description" content="E-commerce conceptual model, SQLAlchemy models with cascade delete, and validated Mongoose blog schemas.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2015">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-2">Unit 2 · Databases and RESTful APIs</a></nav>
+  <header class="report-head">
+    <p class="report-code">L15</p>
+    <h1>Data Modeling</h1>
+    <p class="report-desc">E-commerce conceptual model, SQLAlchemy models with cascade delete, and validated Mongoose blog schemas.</p>
+    <ul class="tags"><li>SQLAlchemy</li><li>Mongoose</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2015">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 2:</strong> Databases and RESTful APIs</p>
+<hr>
+<h2>Objective</h2>
+<p>Define conceptual, relational and document data models with relationships and validation rules.</p>
+<h2>Technologies</h2>
+<p>Python, SQLAlchemy, Mongoose, MongoDB</p>
+<hr>
+<h2>How to Run</h2>
+<pre><code class="language-bash">pip install -r requirements.txt &amp;&amp; python crud_demo.py        # SQLAlchemy (in-memory SQLite)
+npm install &amp;&amp; node test-blog-models.js                       # Mongoose validation
+MONGO_URL=mongodb://127.0.0.1:27017/blog_test node test-blog-models.js   # + unique index and populate
+</code></pre>
+<h2>Lab Exercise</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Requirement</th>
+<th>Where</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Conceptual model — E-Commerce (Product, Order, Customer, Cart)</td>
+<td>Diagram below</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SQLAlchemy models for Student Management with relationships</td>
+<td><code>sqlalchemy_models.py</code></td>
+<td>Department 1-to-many Student, Student many-to-many Course via Enrollment</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CRUD: create with department, read by branch, update branch, delete + cascade</td>
+<td><code>crud_demo.py</code></td>
+<td><code>crud-output.txt</code> — enrollments 2 to 0 after deleting the student</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Mongoose schemas for Blog: Post and Comment</td>
+<td><code>blog-models.js</code></td>
+<td>Comment references Post by ObjectId; <code>post.comments</code> virtual populate</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Validation rules (required, unique, enum)</td>
+<td>Both files</td>
+<td><code>mongoose-output.txt</code>; SQL UNIQUE/CHECK errors in <code>crud-output.txt</code></td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>1. Conceptual Data Model — E-Commerce</h2>
+<pre><code class="language-mermaid">erDiagram
+    CUSTOMER ||--|| CART : owns
+    CART     ||--o{ CART_ITEM : contains
+    PRODUCT  ||--o{ CART_ITEM : &quot;added as&quot;
+    CUSTOMER ||--o{ ORDER : places
+    ORDER    ||--|{ ORDER_ITEM : contains
+    PRODUCT  ||--o{ ORDER_ITEM : &quot;sold as&quot;
+
+    CUSTOMER { int customer_id PK
+               string name
+               string email UK
+               string address }
+    PRODUCT  { int product_id PK
+               string name
+               decimal price
+               int stock }
+    CART     { int cart_id PK
+               int customer_id FK }
+    CART_ITEM { int cart_id FK
+                int product_id FK
+                int quantity }
+    ORDER    { int order_id PK
+               int customer_id FK
+               date order_date
+               string status }
+    ORDER_ITEM { int order_id FK
+                 int product_id FK
+                 int quantity
+                 decimal unit_price }
+</code></pre>
+<ul>
+<li>A customer has one cart and many orders.</li>
+<li>Cart-Product and Order-Product are many-to-many, resolved by <code>CART_ITEM</code> and <code>ORDER_ITEM</code>.</li>
+<li><code>ORDER_ITEM.unit_price</code> stores the price at the time of purchase (product price may change later).</li>
+</ul>
+<h2>Validation Rules Used</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>SQLAlchemy / SQL</th>
+<th>Mongoose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Required</td>
+<td><code>nullable=False</code></td>
+<td><code>required: [true, msg]</code></td>
+</tr>
+<tr>
+<td>Unique</td>
+<td><code>unique=True</code> (email)</td>
+<td><code>unique: true</code> (slug) — E11000</td>
+</tr>
+<tr>
+<td>Enum / allowed values</td>
+<td><code>CHECK (branch IN (...))</code></td>
+<td><code>enum: ['draft','published','archived']</code></td>
+</tr>
+<tr>
+<td>Range / length</td>
+<td><code>CHECK (credits BETWEEN 1 AND 6)</code></td>
+<td><code>minlength</code>, <code>maxlength</code>, <code>min</code></td>
+</tr>
+<tr>
+<td>Pattern</td>
+<td>—</td>
+<td><code>match: /^\S+@\S+\.\S+$/</code></td>
+</tr>
+<tr>
+<td>Custom</td>
+<td>—</td>
+<td><code>validate: tags.length &lt;= 5</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>SQL vs Document Modeling</h2>
+<ul>
+<li><strong>Relational:</strong> normalize into tables, link with foreign keys, join when reading.</li>
+<li><strong>Document:</strong> embed data that is read together (author inside post), reference data that grows without limit (comments are a separate collection referencing the post).</li>
+</ul>
+<hr>
+<h2>Execution Screenshots</h2>
+<h3>SQLAlchemy Models Code</h3>
+<p><code>sqlalchemy_models.py</code> in VS Code — Department, Student and Enrollment ORM models with relationships and constraints.</p>
+<p><img loading="lazy" alt="SQLAlchemy Models Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2015/screenshot/01-sqlalchemy-models-code.png"></p>
+<h3>CRUD Demo Code</h3>
+<p><code>crud_demo.py</code> in VS Code — demonstrates create, read, update, delete and constraint violation handling.</p>
+<p><img loading="lazy" alt="CRUD Demo Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2015/screenshot/02-crud-demo-code.png"></p>
+<h3>SQLAlchemy Output</h3>
+<p><code>crud-output.txt</code> in VS Code — CRUD operation results including cascade delete and constraint error messages.</p>
+<p><img loading="lazy" alt="SQLAlchemy Output" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2015/screenshot/03-sqlalchemy-output.png"></p>
+<h3>Mongoose Output</h3>
+<p><code>mongoose-output.txt</code> in VS Code — blog schema validation, E11000 duplicate key error, and populate results.</p>
+<p><img loading="lazy" alt="Mongoose Output" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2015/screenshot/04-mongoose-output.png"></p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Lecture%2014/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">L14</span> Schema Design &amp; Normalization</span></a>
+    <a class="pager-next" href="../Lecture%2019_RESTful_APIs/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">L19</span> Implementing RESTful APIs</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%2015/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

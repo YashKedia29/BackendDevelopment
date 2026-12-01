@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L26 · Django Framework (with L27–L31 features) — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Django Student API extended with logging middleware, a third-party API, auth &amp; permissions, and caching.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2026_Django_Framework">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-3">Unit 3 · Backend Frameworks</a></nav>
+  <header class="report-head">
+    <p class="report-code">L26</p>
+    <h1>Django Framework (with L27–L31 features)</h1>
+    <p class="report-desc">Django Student API extended with logging middleware, a third-party API, auth &amp; permissions, and caching.</p>
+    <ul class="tags"><li>Django</li><li>Middleware</li><li>Caching</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2026_Django_Framework">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 3:</strong> Backend Frameworks | Covers Lectures 26–31</p>
+<hr>
+<h2>Objective</h2>
+<p>Build one Django project extended lecture by lecture: middleware, third-party APIs, testing, security and caching.</p>
+<h2>Technologies</h2>
+<p>Python, Django, SQLite, uv</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Lecture 26_Django_Framework/
+├── student_system/        # settings.py (middleware, LOGIN_URL, CACHES, LOGGING), urls.py
+├── students/
+│   ├── models.py          # Department, Course, Student (FK + M2M)
+│   ├── views.py           # JSON endpoints
+│   ├── urls.py            # Named routes
+│   ├── middleware.py      # Request logging (L27)
+│   ├── utils.py           # External API service (L28)
+│   ├── tests.py           # 19 tests (L29)
+│   └── templates/registration/login.html   # (L30)
+├── test-output.txt
+├── request-log-output.txt
+├── performance-output.txt
+└── screenshot/ 
+</code></pre>
+<h2>How to Run</h2>
+<p>Requires Python 3.12+ and <a href="https://docs.astral.sh/uv/">uv</a>.</p>
+<pre><code class="language-bash">cp .env.example .env                       # Windows PowerShell: Copy-Item .env.example .env
+uv sync
+uv run python manage.py migrate
+uv run python manage.py createsuperuser
+uv run python manage.py runserver
+uv run python manage.py test students
+</code></pre>
+<p><code>.env</code> sets <code>DJANGO_DEBUG=True</code> for local development. Debug is off by default; with debug off, <code>DJANGO_SECRET_KEY</code> must be set (see <code>.env.example</code>) and <code>DJANGO_ALLOWED_HOSTS</code> lists the allowed host names.</p>
+<hr>
+<h2>What Each Lecture Added</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Lecture</th>
+<th>Feature</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>26</strong></td>
+<td>Project + app, <code>GET /</code> welcome JSON</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>27</strong></td>
+<td><code>SimpleLoggingMiddleware</code> (method, path, status, time + <code>X-Response-Time-ms</code>), health / list / detail routes</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>28</strong></td>
+<td><code>requests</code> service with a 2 s timeout, 503 when the external API fails</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>29</strong></td>
+<td>Tests for endpoints, models and a mocked external service</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>30</strong></td>
+<td>Login page, <code>@login_required</code>, <code>@permission_required("students.view_student")</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>31</strong></td>
+<td>N+1 fix with <code>select_related</code> + <code>prefetch_related</code>, 5-minute cached summary</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Endpoints</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>URL</th>
+<th>Name</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td><code>home</code></td>
+<td>Welcome JSON</td>
+</tr>
+<tr>
+<td><code>/api/health/</code></td>
+<td><code>health-check</code></td>
+<td><code>{"status": "ok"}</code></td>
+</tr>
+<tr>
+<td><code>/api/students/</code></td>
+<td><code>student-list</code></td>
+<td>Optimized — 2 queries</td>
+</tr>
+<tr>
+<td><code>/api/students/&lt;id&gt;/</code></td>
+<td><code>student-detail</code></td>
+<td>404 JSON if missing</td>
+</tr>
+<tr>
+<td><code>/api/students/unoptimized/</code></td>
+<td><code>student-list-unoptimized</code></td>
+<td>N+1 version for comparison</td>
+</tr>
+<tr>
+<td><code>/api/students/summary/</code></td>
+<td><code>student-summary</code></td>
+<td>Cached 300 s</td>
+</tr>
+<tr>
+<td><code>/api/students/external/&lt;post_id&gt;/</code></td>
+<td><code>external-data</code></td>
+<td>JSONPlaceholder post or 503</td>
+</tr>
+<tr>
+<td><code>/secure-data/</code></td>
+<td><code>secure-data</code></td>
+<td>Login required</td>
+</tr>
+<tr>
+<td><code>/student-records/</code></td>
+<td><code>student-records</code></td>
+<td>Needs permission</td>
+</tr>
+<tr>
+<td><code>/accounts/login/</code></td>
+<td>—</td>
+<td>Django auth</td>
+</tr>
+<tr>
+<td><code>/admin/</code></td>
+<td>—</td>
+<td>Django admin</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Results</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Test suite</td>
+<td>19 tests OK</td>
+</tr>
+<tr>
+<td>Anonymous accessing <code>/secure-data/</code></td>
+<td>302 redirect to login</td>
+</tr>
+<tr>
+<td>Regular user accessing <code>/student-records/</code></td>
+<td>403</td>
+</tr>
+<tr>
+<td>Student list, 50 students</td>
+<td>101 queries reduced to 2, 103 ms to 6 ms</td>
+</tr>
+<tr>
+<td>Cached summary, 2nd request</td>
+<td>0 queries</td>
+</tr>
+</tbody>
+</table></div>
+<p>Evidence: <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%2026_Django_Framework/test-output.txt">test-output.txt</a>, <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%2026_Django_Framework/request-log-output.txt">request-log-output.txt</a>, <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%2026_Django_Framework/performance-output.txt">performance-output.txt</a></p>
+<h2>Screenshot</h2>
+<p><img loading="lazy" alt="Lecture 26 API output" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2026_Django_Framework/screenshot/lecture26_api_output.png"></p>
+<hr>
+<h2>Execution Screenshots</h2>
+<p><strong>Django Student API response</strong></p>
+<p><img loading="lazy" alt="Django Student API response" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2026_Django_Framework/screenshot/lecture26_api_output.png"></p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Lecture%2025_Express/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">L25</span> Introduction to Express.js</span></a>
+    <a class="pager-next" href="../Lecture%2029_Django_Testing_Debugging/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">L29</span> Testing &amp; Debugging Django</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%2026_Django_Framework/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

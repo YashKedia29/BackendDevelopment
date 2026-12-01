@@ -1,0 +1,31 @@
+$ curl "localhost:3000/text"
+Name: Yash Kedia | Roll No (SAP ID): 590018490 | Branch: Core CSE
+
+$ curl "localhost:3000/html"
+<h1>HTML Response</h1><p><strong>Name:</strong> Yash Kedia</p><p><strong>Roll No (SAP ID):</strong> 590018490</p><p><strong>Branch:</strong> Core CSE</p>
+
+$ curl "localhost:3000/json"
+{"message":"This is JSON response","status":"success","data":{"name":"Yash Kedia","rollNo":"590018490","sapId":"590018490","branch":"Core CSE","college":"UPES","course":"Backend Development"}}
+
+$ curl "localhost:3000/calculate?num1=10&num2=3&operation=modulus"
+{"num1":10,"num2":3,"operation":"modulus","result":1}
+
+$ curl "localhost:3000/calculate?num1=2&num2=10&operation=power"
+{"num1":2,"num2":10,"operation":"power","result":1024}
+
+$ curl "localhost:3000/students"
+[{"id":1,"name":"Aarav Sharma","course":"B.Tech CSE","semester":5},{"id":2,"name":"Diya Verma","course":"B.Tech IT","semester":3},{"id":3,"name":"Rohan Gupta","course":"B.Tech CSE","semester":5}]
+
+$ curl "localhost:3000/students/2"
+{"id":2,"name":"Diya Verma","course":"B.Tech IT","semester":3}
+
+$ curl "localhost:3000/students/99"
+{"message":"Student not found"}
+
+$ curl -X POST localhost:3000/students/add -H 'Content-Type: application/json' -d '{"name":"Kabir","course":"BCA","semester":2}'
+{"message":"Student added successfully","student":{"id":4,"name":"Kabir","course":"BCA","semester":2}}
+
+$ node script.js
+Hello from Node.js!
+Welcome Yash Kedia to Backend Development
+Sum of numbers: 15

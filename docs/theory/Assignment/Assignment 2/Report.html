@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>II · PostgreSQL as SQL + NoSQL with JSONB — Backend Development (CSFS3008P)</title>
+<meta name="description" content="JSONB vs JSON, operators, GIN index with EXPLAIN, and a product catalog compared with MongoDB.">
+<link rel="icon" href="../../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Assignment/Assignment%202">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../../index.html#assignments">Assignments</a></nav>
+  <header class="report-head">
+    <p class="report-code">II</p>
+    <h1>PostgreSQL as SQL + NoSQL with JSONB</h1>
+    <p class="report-desc">JSONB vs JSON, operators, GIN index with EXPLAIN, and a product catalog compared with MongoDB.</p>
+    <ul class="tags"><li>PostgreSQL</li><li>MongoDB</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Assignment/Assignment%202">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Course:</strong> Backend Development (CSFS3008P) | <strong>Unit:</strong> 2 | <strong>Student:</strong> Yash Kedia (590018490)</p>
+<hr>
+<h2>Overview</h2>
+<p>This assignment explores how PostgreSQL's <code>jsonb</code> data type allows a single relational database to handle both structured (SQL) and flexible (NoSQL) data. It includes five conceptual questions (Part A) and a hands-on product catalog exercise with seven tasks (Part B), ending with a MongoDB comparison.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Source</strong></td>
+<td>Theory Assignment 2 — Part A (5 conceptual questions, 150-250 words each) and Part B (7 practical tasks)</td>
+</tr>
+<tr>
+<td><strong>Submission</strong></td>
+<td><a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Assignment/Assignment%202/Assignment%202%20PostgreSQL%20as%20SQL%20and%20NoSQL%20with%20JSONB.md">Assignment 2 PostgreSQL as SQL and NoSQL with JSONB.md</a></td>
+</tr>
+<tr>
+<td><strong>Execution</strong></td>
+<td>SQL ran on PGlite 0.6 (PostgreSQL 19 compiled to WebAssembly); MongoDB script ran against a local test server</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Assignment 2/
+├── Assignment 2 PostgreSQL as SQL and NoSQL with JSONB.md   # Full submission (Part A + Part B)
+├── products_jsonb.sql      # PostgreSQL script: schema, inserts, queries, GIN index, EXPLAIN ANALYZE
+├── postgres-output.txt     # Actual PostgreSQL execution output
+├── products_mongo.js       # MongoDB equivalent (mongosh script)
+├── mongo-output.txt        # Actual MongoDB execution output
+├── README.md
+└── screenshot/
+    ├── assignment-2-sql-file.png
+    ├── assignment-2-postgres-products.png
+    ├── assignment-2-postgres-queries.png
+    ├── assignment-2-postgres-explain.png
+    └── assignment-2-mongodb-output.png
+</code></pre>
+<hr>
+<h2>Part A — Conceptual Questions</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Question</th>
+<th>Topic</th>
+<th>Key Points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td><code>json</code> vs <code>jsonb</code></td>
+<td><code>json</code> stores exact text (re-parses every read); <code>jsonb</code> stores binary (parse once at write, faster reads, supports indexes)</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>SQL + NoSQL in one table</td>
+<td>Fixed typed columns (id, name, price) + one <code>jsonb</code> column for flexible per-row attributes</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>JSONB operators</td>
+<td><code>-&gt;</code> returns jsonb, <code>-&gt;&gt;</code> returns text, <code>@&gt;</code> containment check, <code>?</code> key existence</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>GIN index impact</td>
+<td>Speeds up <code>@&gt;</code> and <code>?</code> queries; does not help <code>-&gt;&gt;</code> range comparisons (needs expression index)</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>PostgreSQL vs MongoDB</td>
+<td>PostgreSQL: full ACID, native joins, schema enforcement; MongoDB: built-in sharding, flexible schema, natural JSON</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>Part B — Hands-on Tasks</h2>
+<h3>Product Catalog Schema</h3>
+<p>The <code>products</code> table combines strict relational columns with a flexible JSONB column:</p>
+<pre><code class="language-sql">CREATE TABLE products (
+    id         INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name       VARCHAR(100) NOT NULL,
+    category   VARCHAR(50)  NOT NULL,
+    price      NUMERIC(10,2) NOT NULL,
+    attributes JSONB
+);
+</code></pre>
+<h3>Sample Data (5 products, 3 categories)</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Category</th>
+<th style="text-align: right;">Price</th>
+<th>Attributes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clean Code</td>
+<td>book</td>
+<td style="text-align: right;">499.00</td>
+<td><code>{"author": "Robert C. Martin", "pages": 464}</code></td>
+</tr>
+<tr>
+<td>The Pragmatic Programmer</td>
+<td>book</td>
+<td style="text-align: right;">650.00</td>
+<td><code>{"author": "Andrew Hunt", "pages": 352, "edition": 2}</code></td>
+</tr>
+<tr>
+<td>ThinkPad E14</td>
+<td>laptop</td>
+<td style="text-align: right;">62,000.00</td>
+<td><code>{"ram_gb": 16, "cpu": "Intel i5-1335U", "storage_gb": 512}</code></td>
+</tr>
+<tr>
+<td>IdeaPad Slim 3</td>
+<td>laptop</td>
+<td style="text-align: right;">45,000.00</td>
+<td><code>{"ram_gb": 8, "cpu": "AMD Ryzen 5 7520U", "storage_gb": 512}</code></td>
+</tr>
+<tr>
+<td>Wireless Mouse</td>
+<td>accessory</td>
+<td style="text-align: right;">799.00</td>
+<td><code>{"color": "black", "wireless": true, "dpi": 1600}</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Tasks Summary</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Task</th>
+<th>Description</th>
+<th>Key SQL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Create the products table</td>
+<td><code>CREATE TABLE products (...)</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Insert 5 products across 3 categories</td>
+<td><code>INSERT INTO products ...</code> with different JSONB keys per category</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Per-category attribute queries</td>
+<td>Books &gt;400 pages, laptops &gt;=16 GB RAM, black accessories</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Containment query</td>
+<td><code>WHERE attributes @&gt; '{"wireless": true}'</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Add attribute without ALTER TABLE</td>
+<td><code>attributes \|\| '{"discount_pct": 10}'</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td>GIN index + EXPLAIN ANALYZE</td>
+<td>Seq Scan before index, Bitmap Index Scan after</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td>MongoDB comparison</td>
+<td>Same queries in mongosh, compared syntax and indexing</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2>Screenshots</h2>
+<h3>SQL File</h3>
+<p>The <code>products_jsonb.sql</code> script with syntax-highlighted schema creation, inserts and JSONB queries.</p>
+<p><img loading="lazy" alt="SQL file" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Assignment/Assignment%202/screenshot/assignment-2-sql-file.png"></p>
+<h3>PostgreSQL Output — Products Table and Queries</h3>
+<p>Table creation, all 5 products displayed, then per-category JSONB queries returning correct results.</p>
+<p><img loading="lazy" alt="PostgreSQL products and queries" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Assignment/Assignment%202/screenshot/assignment-2-postgres-products.png"></p>
+<h3>PostgreSQL Output — JSONB Operator Queries</h3>
+<p>Results of <code>-&gt;&gt;</code>, <code>@&gt;</code>, <code>?</code> operators and the <code>||</code> merge update.</p>
+<p><img loading="lazy" alt="PostgreSQL JSONB queries" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Assignment/Assignment%202/screenshot/assignment-2-postgres-queries.png"></p>
+<h3>EXPLAIN ANALYZE — Before and After GIN Index</h3>
+<p>The key comparison:
+- <strong>Before index:</strong> <code>Seq Scan on products</code> (0.257 ms)
+- <strong>After GIN index:</strong> <code>Bitmap Index Scan on idx_products_attributes</code> (uses the index)
+- <strong>Range query (<code>-&gt;&gt;</code> with cast):</strong> Still <code>Seq Scan</code> (GIN cannot serve cast/range queries)</p>
+<p><img loading="lazy" alt="EXPLAIN ANALYZE comparison" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Assignment/Assignment%202/screenshot/assignment-2-postgres-explain.png"></p>
+<blockquote>
+<p><strong>Note:</strong> With only 5 rows, PostgreSQL's query planner correctly prefers a sequential scan even when the index exists. <code>SET enable_seqscan = off</code> was used only to demonstrate that the GIN index is usable. The real performance benefit appears on larger tables.</p>
+</blockquote>
+<h3>MongoDB Output</h3>
+<p>The same product catalog in MongoDB (mongosh), showing equivalent queries with dot-notation syntax and direct type comparisons.</p>
+<p><img loading="lazy" alt="MongoDB output" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Assignment/Assignment%202/screenshot/assignment-2-mongodb-output.png"></p>
+<hr>
+<h2>How to Run</h2>
+<pre><code class="language-bash"># PostgreSQL (requires a running PostgreSQL server or PGlite)
+psql -U postgres -d &lt;database&gt; -f products_jsonb.sql
+
+# MongoDB (requires mongosh connected to a MongoDB instance)
+mongosh --file products_mongo.js
+</code></pre>
+<hr>
+<h2>Key Differences: PostgreSQL JSONB vs MongoDB</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>PostgreSQL JSONB</th>
+<th>MongoDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Syntax</td>
+<td>Operators <code>-&gt;</code>, <code>-&gt;&gt;</code>, <code>@&gt;</code> with casts (<code>::int</code>)</td>
+<td>Dot notation, values keep their type</td>
+</tr>
+<tr>
+<td>Numeric comparison</td>
+<td><code>(attributes -&gt;&gt; 'ram_gb')::int &gt;= 16</code></td>
+<td><code>{ "attributes.ram_gb": { $gte: 16 } }</code></td>
+</tr>
+<tr>
+<td>Indexing</td>
+<td>One GIN index covers all keys for <code>@&gt;</code>/<code>?</code>; range queries need expression indexes</td>
+<td>One B-tree index per field path; range queries use it directly</td>
+</tr>
+<tr>
+<td>Updates</td>
+<td><code>attributes \|\| '{...}'</code> or <code>jsonb_set()</code></td>
+<td><code>$set</code> on a dotted path</td>
+</tr>
+<tr>
+<td>Joins</td>
+<td>Native SQL joins with other tables</td>
+<td><code>$lookup</code> (slower, limited)</td>
+</tr>
+<tr>
+<td>Transactions</td>
+<td>Full ACID across tables</td>
+<td>Multi-document transactions exist but add overhead</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conclusion:</strong> For this catalog both work. MongoDB queries are shorter to write, but PostgreSQL keeps <code>price</code> as a validated numeric column and can join products with orders in the same database — which is why PostgreSQL + JSONB is a good choice for mostly-relational applications with some flexible data.</p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Assignment%201/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">I</span> Notes App with localStorage</span></a>
+    <span class="pager-empty"></span>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Assignment/Assignment%202/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L29 · Testing &amp; Debugging Django — Backend Development (CSFS3008P)</title>
+<meta name="description" content="19 automated tests (endpoints, models, mocked external service) and two debugging exercises.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2029_Django_Testing_Debugging">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-3">Unit 3 · Backend Frameworks</a></nav>
+  <header class="report-head">
+    <p class="report-code">L29</p>
+    <h1>Testing &amp; Debugging Django</h1>
+    <p class="report-desc">19 automated tests (endpoints, models, mocked external service) and two debugging exercises.</p>
+    <ul class="tags"><li>Django</li><li>unittest</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%2029_Django_Testing_Debugging">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 3:</strong> Backend Frameworks</p>
+<hr>
+<h2>Objective</h2>
+<p>Write automated tests for the Student Management API and use a systematic approach to find bugs.</p>
+<h2>Technologies</h2>
+<p>Django, unittest, unittest.mock</p>
+<hr>
+<h2>Files</h2>
+<pre><code>Lecture 29_Django_Testing_Debugging/
+├── lecture29_observation.txt   # Objective, steps and result
+└── screenshot/ 
+    ├── lecture29_debugging_failure.png
+    └── lecture29_test_success.png
+</code></pre>
+<p>The test code lives in <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%2026_Django_Framework/students/tests.py"><code>../Lecture 26_Django_Framework/students/tests.py</code></a>.</p>
+<h2>How to Run</h2>
+<pre><code class="language-bash">cd &quot;../Lecture 26_Django_Framework&quot;
+uv run python manage.py test students -v 2
+</code></pre>
+<hr>
+<h2>What Was Tested</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Test Class</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Health, list and detail endpoints (named URLs with <code>reverse()</code>)</td>
+<td><code>StudentEndpointTests</code></td>
+</tr>
+<tr>
+<td>404 path with status and error message</td>
+<td><code>StudentEndpointTests</code></td>
+</tr>
+<tr>
+<td>Model behaviour (<code>__str__</code>, <code>to_dict</code>, unique email)</td>
+<td><code>StudentModelTests</code></td>
+</tr>
+<tr>
+<td>External service mocked — success and timeout</td>
+<td><code>ExternalServiceTests</code> (<code>@patch("students.utils.requests.get")</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Debugging Exercises</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Defect Introduced</th>
+<th>What the Tests Showed</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expected status changed 200 to 201</td>
+<td>Assertion failure (see screenshot)</td>
+<td>Restored the correct status</td>
+</tr>
+<tr>
+<td>URL converter <code>&lt;int:student_id&gt;</code> changed to <code>&lt;int:id&gt;</code></td>
+<td><code>NoReverseMatch</code> in tests, <code>TypeError: unexpected keyword argument 'id'</code> (HTTP 500)</td>
+<td>Renamed the converter back</td>
+</tr>
+</tbody>
+</table></div>
+<p>Result: <strong>19 tests OK</strong>. Test data is created inside each test, and Django uses a separate test database.</p>
+<h2>Screenshots</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Intentional Failure</th>
+<th style="text-align: center;">All Tests Passing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2029_Django_Testing_Debugging/screenshot/lecture29_debugging_failure.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%2029_Django_Testing_Debugging/screenshot/lecture29_test_success.png"></td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Lecture%2026_Django_Framework/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">L26</span> Django Framework (with L27–L31 features)</span></a>
+    <a class="pager-next" href="../Docker%20Basic%20Commands/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">Docker</span> Docker Basic Commands</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%2029_Django_Testing_Debugging/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

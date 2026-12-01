@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L08 · Server-Side Rendering &amp; Templating — Backend Development (CSFS3008P)</title>
+<meta name="description" content="EJS table with alternating rows, an About page and custom CSS; FastAPI + Jinja2 date page and static image.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%208">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-1">Unit 1 · Introduction to Backend Development</a></nav>
+  <header class="report-head">
+    <p class="report-code">L08</p>
+    <h1>Server-Side Rendering &amp; Templating</h1>
+    <p class="report-desc">EJS table with alternating rows, an About page and custom CSS; FastAPI + Jinja2 date page and static image.</p>
+    <ul class="tags"><li>EJS</li><li>Jinja2</li><li>FastAPI</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Lecture%208">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 1:</strong> Introduction to Backend Development</p>
+<hr>
+<h2>Objective</h2>
+<p>Build HTML on the server with EJS (Express) and Jinja2 (FastAPI), and serve static files.</p>
+<h2>Technologies</h2>
+<p>Express.js, EJS, FastAPI, Jinja2</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Lecture 8/
+├── express-ssr/
+│   ├── server.js
+│   ├── views/            # students.ejs, about.ejs
+│   └── public/css/       # style.css
+├── fastapi-jinja/
+│   ├── main.py
+│   ├── templates/        # time.html, gallery.html
+│   └── static/images/    # campus.svg
+├── screenshot/ 
+└── test-output.txt
+</code></pre>
+<h2>How to Run</h2>
+<pre><code class="language-bash">cd express-ssr &amp;&amp; npm install &amp;&amp; node server.js                                   # http://localhost:3000
+cd fastapi-jinja &amp;&amp; pip install -r requirements.txt &amp;&amp; uvicorn main:app --reload  # http://127.0.0.1:8000
+</code></pre>
+<hr>
+<h2>Lab Exercise</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Requirement</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Student table with alternating row colours</td>
+<td><code>row-even</code> / <code>row-odd</code> from the loop index</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>EJS <code>GET /about</code> with course + lecturer variables</td>
+<td><code>res.render("about", { courseName, lecturerName })</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>FastAPI page with current date/time <code>{{ now }}</code></td>
+<td><code>templates/time.html</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Custom CSS file served by Express</td>
+<td><code>express.static("public")</code> returns 200 text/css</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>FastAPI image from <code>static/images/</code> in a template</td>
+<td><code>StaticFiles</code> + <code>url_for('static', path=...)</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Screenshots</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Student Table (Ex 1, 4)</th>
+<th style="text-align: center;">About Page (Ex 2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%208/screenshot/students-table.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%208/screenshot/about.png"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Date and Time (Ex 3)</strong></td>
+<td style="text-align: center;"><strong>Static Image (Ex 5)</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%208/screenshot/fastapi-time.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Lecture%208/screenshot/fastapi-gallery.png"></td>
+</tr>
+</tbody>
+</table></div>
+<h2>SSR vs CSR</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Server-Side Rendering</th>
+<th>Client-Side Rendering</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HTML built by</td>
+<td>Server (EJS / Jinja2)</td>
+<td>Browser JavaScript</td>
+</tr>
+<tr>
+<td>Server sends</td>
+<td>Full HTML page</td>
+<td>JSON</td>
+</tr>
+<tr>
+<td>First load and SEO</td>
+<td>Fast, crawlable</td>
+<td>Slower, needs JS</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>&lt;%= %&gt;</code> and <code>{{ }}</code> escape HTML automatically, providing protection against XSS.</p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Lecture%207/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">L07</span> localStorage, sessionStorage &amp; JSON</span></a>
+    <a class="pager-next" href="../Lecture%2013/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">L13</span> Introduction to Databases</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Lecture%208/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

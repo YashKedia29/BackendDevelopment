@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mid-Sem · My Notes (Mid-Semester Lab Exam) — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Notes application with create, view, edit and delete, server-rendered with EJS and stored in PostgreSQL. Validated input, proper status codes and automated route tests.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/MyNotes">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#labs">Laboratory Experiments</a></nav>
+  <header class="report-head">
+    <p class="report-code">Mid-Sem</p>
+    <h1>My Notes (Mid-Semester Lab Exam)</h1>
+    <p class="report-desc">Notes application with create, view, edit and delete, server-rendered with EJS and stored in PostgreSQL. Validated input, proper status codes and automated route tests.</p>
+    <ul class="tags"><li>Express</li><li>EJS</li><li>PostgreSQL</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/MyNotes">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Course:</strong> Backend Development (CSFS3008P) | <strong>Student:</strong> Yash Kedia (590018490)</p>
+<hr>
+<h2>Objective</h2>
+<p>A notes application where a user can create, view, edit and delete notes. Notes are stored in PostgreSQL and the pages are rendered on the server with EJS.</p>
+<h2>Technologies</h2>
+<p>Node.js, Express.js, EJS, PostgreSQL (<code>pg</code> driver), dotenv</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>MyNotes/
+├── main.js            # Express app and all routes
+├── database.js        # PostgreSQL connection pool (reads DATABASE_URL from .env)
+├── schema.sql         # notes table
+├── init-db.js         # creates the table from schema.sql (npm run db:init)
+├── views/
+│   ├── index.ejs      # all notes
+│   ├── new.ejs        # add-note form
+│   └── edit.ejs       # edit-note form
+├── public/style.css   # styles
+├── test/notes.test.js # automated route tests (no database server needed)
+├── screenshot/ 
+├── .env.example       # template for your local .env (never commit .env)
+└── package.json
+</code></pre>
+<h2>How to Run</h2>
+<ol>
+<li>Install <a href="https://www.postgresql.org/download/">PostgreSQL</a> and create a database:</li>
+</ol>
+<p><code>bash
+   createdb mynotes          # or in psql: CREATE DATABASE mynotes;</code></p>
+<ol start="2">
+<li>Configure the connection:</li>
+</ol>
+<p><code>bash
+   cp .env.example .env      # Windows PowerShell: Copy-Item .env.example .env
+   # then edit DATABASE_URL in .env with your own user and password</code></p>
+<ol start="3">
+<li>Install, create the table and start:</li>
+</ol>
+<p><code>bash
+   npm install
+   npm run db:init           # runs schema.sql (or: psql -d mynotes -f schema.sql)
+   npm start                 # http://localhost:3000 (PORT in .env)</code></p>
+<ol start="4">
+<li>Run the tests:</li>
+</ol>
+<p><code>bash
+   npm test</code></p>
+<p>The tests replace the real database with <a href="https://github.com/oguimbal/pg-mem">pg-mem</a>, an in-memory PostgreSQL emulator loaded with <code>schema.sql</code>, so they run without a PostgreSQL server.</p>
+<hr>
+<h2>Database Schema</h2>
+<pre><code class="language-sql">CREATE TABLE IF NOT EXISTS notes (
+    id SERIAL PRIMARY KEY,
+    title VARCHAR(150) NOT NULL,
+    content TEXT NOT NULL,
+    category VARCHAR(50) NOT NULL DEFAULT 'General',
+    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+</code></pre>
+<h2>Routes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Method</th>
+<th>Route</th>
+<th>Purpose</th>
+<th>Responses</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td><code>/</code></td>
+<td>List all notes, newest first</td>
+<td>200, 500 if the database is unavailable</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td><code>/notes/new</code></td>
+<td>Add-note form</td>
+<td>200</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td><code>/notes</code></td>
+<td>Validate and insert a note</td>
+<td>302 → <code>/</code>, 400 if invalid</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td><code>/notes/:id/edit</code></td>
+<td>Edit form with the saved values</td>
+<td>200, 404 if the note does not exist</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td><code>/notes/:id/edit</code></td>
+<td>Validate and update a note</td>
+<td>302 → <code>/</code>, 400 if invalid, 404 if missing</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>POST</code></td>
+<td><code>/notes/:id/delete</code></td>
+<td>Delete a note</td>
+<td>302 → <code>/</code>, 404 if missing</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Validation</h2>
+<ul>
+<li>Title and content are required; surrounding spaces are trimmed, so a title of only spaces is rejected.</li>
+<li>Title is limited to 150 characters and category to 50 (the column sizes in <code>schema.sql</code>).</li>
+<li>An empty category is saved as <code>General</code>.</li>
+<li>Missing or non-text form fields never crash the server — the form is shown again with an error and HTTP 400.</li>
+<li>Ids that are not positive integers return 404 without querying the database.</li>
+<li>All queries use parameters (<code>$1</code>, <code>$2</code>, …), and EJS escapes note content when it is displayed.</li>
+</ul>
+<h2>Screenshots</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">All Notes</th>
+<th style="text-align: center;">Add Note</th>
+<th style="text-align: center;">Edit Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="All notes" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/MyNotes/screenshot/01-notes-list.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="Add note form" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/MyNotes/screenshot/02-add-note-form.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="Edit note form" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/MyNotes/screenshot/03-edit-note-form.png"></td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Experiment-15-Django-ToDo/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">15</span> Django To-Do App (Task Tracker)</span></a>
+    <span class="pager-empty"></span>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/lab/MyNotes/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

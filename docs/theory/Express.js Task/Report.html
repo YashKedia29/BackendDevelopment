@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Task · Express.js Task – Containerized App — Backend Development (CSFS3008P)</title>
+<meta name="description" content="An Express API tested locally, packaged into a Docker image on Ubuntu and run as a container.">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Express.js%20Task">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#unit-4">Unit 4 · Deployment, CI/CD and Scaling</a></nav>
+  <header class="report-head">
+    <p class="report-code">Task</p>
+    <h1>Express.js Task – Containerized App</h1>
+    <p class="report-desc">An Express API tested locally, packaged into a Docker image on Ubuntu and run as a container.</p>
+    <ul class="tags"><li>Express</li><li>Docker</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/theory/Express.js%20Task">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Unit 4:</strong> Deployment, CI/CD and Scaling</p>
+<hr>
+<h2>Objective</h2>
+<p>Build a small Express API, test it locally, package it into a Docker image on Ubuntu, export and run again.</p>
+<h2>Technologies</h2>
+<p>Node.js, Express.js, Docker, Ubuntu</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Express.js Task/
+├── express-project/
+│   ├── app.js
+│   └── package.json     # scripts: start, dev
+└── screenshot/          # 8 screenshots of every step
+</code></pre>
+<h2>Routes</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Method</th>
+<th>Route</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td><code>/</code></td>
+<td><code>Hello! Express is running inside Docker.</code></td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>GET</code></td>
+<td><code>/api/students</code></td>
+<td>JSON list of students</td>
+</tr>
+</tbody>
+</table></div>
+<h2>How to Run</h2>
+<pre><code class="language-bash">cd express-project
+npm install
+npm start                       # http://localhost:3000
+</code></pre>
+<hr>
+<h2>Steps Performed</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Test the app locally</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>Check <code>/api/students</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>Check Node.js and npm versions on Ubuntu</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Copy the project files into the build folder</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>Install dependencies</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td>Build and export the Docker image (<code>express-project-v1.tar</code>)</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td>Run the container — home page</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td>Run the container — students API</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Screenshots</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">Local Test</th>
+<th style="text-align: center;">Students API</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Express.js%20Task/screenshot/01_express_local_test.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Express.js%20Task/screenshot/02_express_students_api.png"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Node and npm Versions</strong></td>
+<td style="text-align: center;"><strong>Files Copied</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Express.js%20Task/screenshot/03_ubuntu_node_npm_versions.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Express.js%20Task/screenshot/04_express_files_copied.png"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Dependencies Installed</strong></td>
+<td style="text-align: center;"><strong>Image Export</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Express.js%20Task/screenshot/05_express_dependencies_installed.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Express.js%20Task/screenshot/06_express_image_export.png"></td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>Docker — Home Page</strong></td>
+<td style="text-align: center;"><strong>Docker — Students API</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Express.js%20Task/screenshot/07_express_docker_homepage.png"></td>
+<td style="text-align: center;"><img loading="lazy" alt="" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/theory/Express.js%20Task/screenshot/08_express_docker_students_api.png"></td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Docker%20Basic%20Commands/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">Docker</span> Docker Basic Commands</span></a>
+    <a class="pager-next" href="../Lecture%2037-39_Docker_Deployment/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">L37–39</span> Deployment &amp; Containerization</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/theory/Express.js%20Task/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>

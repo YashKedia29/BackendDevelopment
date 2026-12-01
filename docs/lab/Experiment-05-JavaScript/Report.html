@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 · JavaScript Arrays, Objects &amp; Functions — Backend Development (CSFS3008P)</title>
+<meta name="description" content="Core JavaScript programs run in the browser and Node.js, plus a library book manager (PBL).">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/site.css">
+</head>
+<body class="report">
+<a class="skip-link" href="#content">Skip to content</a>
+<header class="masthead masthead--slim">
+  <div class="wrap masthead-row">
+    <a class="wordmark" href="../../index.html"><span class="wordmark-course">Backend Development</span><span class="wordmark-code">CSFS3008P</span></a>
+    <nav aria-label="Site">
+      <ul class="nav-links">
+        <li><a href="../../index.html#lectures">Lectures</a></li>
+        <li><a href="../../index.html#labs">Laboratory</a></li>
+        <li><a href="../../index.html#assignments">Assignments</a></li>
+        <li><a href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-05-JavaScript">Source</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="content" class="wrap report-main">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span aria-hidden="true">/</span><a href="../../index.html#labs">Laboratory Experiments</a></nav>
+  <header class="report-head">
+    <p class="report-code">05</p>
+    <h1>JavaScript Arrays, Objects &amp; Functions</h1>
+    <p class="report-desc">Core JavaScript programs run in the browser and Node.js, plus a library book manager (PBL).</p>
+    <ul class="tags"><li>JavaScript</li><li>Node.js</li></ul>
+    <p class="report-links"><a class="btn" href="https://github.com/YashKedia29/BackendDevelopment/tree/main/lab/Experiment-05-JavaScript">View source on GitHub</a></p>
+  </header>
+  <article class="prose">
+<p><strong>Course:</strong> Backend Development (CSFS3008P) | <strong>Lab</strong></p>
+<hr>
+<h2>Objective</h2>
+<p>Write programs to demonstrate JavaScript arrays, objects and functions, running both in the browser and with Node.js.</p>
+<h2>Technologies</h2>
+<p>JavaScript (ES6+), Node.js, HTML5</p>
+<hr>
+<h2>Folder Structure</h2>
+<pre><code>Experiment-05-JavaScript/
+├── script.js      # Task 1 — arrays, objects, functions and arrow functions
+├── script2.js     # Task 2 — string, array and object methods
+├── index.html     # Task 3 — runs both scripts in the browser console
+├── library.js     # PBL activity — library book manager
+└── output.txt     # Node.js execution output
+</code></pre>
+<h2>How to Run</h2>
+<pre><code class="language-bash">node script.js
+node script2.js
+node library.js
+</code></pre>
+<p>Or open <code>index.html</code> in a browser and check the console (F12).</p>
+<hr>
+<h2>Tasks Covered</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>Task</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>Arrays (<code>push</code>, <code>pop</code>, <code>forEach</code>), objects, functions and arrow functions</td>
+<td><code>script.js</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td><code>toUpperCase</code>, <code>split</code>, add/read/update on arrays and objects, <code>map</code>, <code>filter</code>, <code>delete</code></td>
+<td><code>script2.js</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>HTML integration with browser console</td>
+<td><code>index.html</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>Execution with Node.js</td>
+<td><code>output.txt</code></td>
+</tr>
+<tr>
+<td style="text-align: center;">PBL</td>
+<td><code>library</code> array, <code>addBook(title, author)</code>, <code>findBook(title)</code> (case-insensitive search)</td>
+<td><code>library.js</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2>Sample Output</h2>
+<pre><code>--- Search: &quot;clean code&quot; ---
+{ id: 1, title: 'Clean Code', author: 'Robert C. Martin' }
+
+--- Search: &quot;Unknown Book&quot; ---
+Book not found
+</code></pre>
+<hr>
+<h2>Key Concepts</h2>
+<ul>
+<li><strong>Array vs object:</strong> arrays are ordered lists accessed by index; objects store key-value pairs accessed by name.</li>
+<li><strong><code>find()</code></strong> returns the first matching element or <code>undefined</code>.</li>
+<li><strong>Arrow functions</strong> provide shorter syntax and do not bind their own <code>this</code>.</li>
+</ul>
+<hr>
+<h2>Execution Screenshots</h2>
+<h3>script.js Code</h3>
+<p><code>script.js</code> in VS Code — array operations, object demos and function syntax (named + arrow).</p>
+<p><img loading="lazy" alt="script.js Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-05-JavaScript/screenshot/01-script-js-code.png"></p>
+<h3>script2.js Code</h3>
+<p><code>script2.js</code> in VS Code — string methods, array higher-order functions (map, filter) and object operations.</p>
+<p><img loading="lazy" alt="script2.js Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-05-JavaScript/screenshot/02-script2-js-code.png"></p>
+<h3>library.js Code</h3>
+<p><code>library.js</code> in VS Code — book manager with <code>addBook()</code>, <code>findBook()</code> (case-insensitive) and table display.</p>
+<p><img loading="lazy" alt="library.js Code" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-05-JavaScript/screenshot/03-library-js-code.png"></p>
+<h3>Node.js Output</h3>
+<p><code>output.txt</code> in VS Code — console output from running all three scripts with Node.js.</p>
+<p><img loading="lazy" alt="Node.js Output" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-05-JavaScript/screenshot/04-node-output.png"></p>
+<h3>Node.js Output (continued)</h3>
+<p>Continued output showing library manager results: book table and search results.</p>
+<p><img loading="lazy" alt="Node.js Output (continued)" src="https://raw.githubusercontent.com/YashKedia29/BackendDevelopment/main/lab/Experiment-05-JavaScript/screenshot/05-node-output-continued.png"></p>
+  </article>
+  <nav class="pager" aria-label="Previous and next">
+    <a class="pager-prev" href="../Experiment-01-HTML5/Report.html"><span class="pager-label">Previous</span><span class="pager-title"><span class="code">01</span> Web Page with All Elements of HTML5</span></a>
+    <a class="pager-next" href="../Experiment-07-08-ES6-DOM/Report.html"><span class="pager-label">Next</span><span class="pager-title"><span class="code">07–08</span> ES6, DOM Manipulation &amp; Event Handling</span></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Yash Kedia · SAP ID 590018490 · Backend Development (CSFS3008P) · UPES, Dehradun · School of Computer Science</p>
+    <p>Generated from <a href="https://github.com/YashKedia29/BackendDevelopment/blob/main/lab/Experiment-05-JavaScript/README.md">README.md</a> by <code>tools/build_docs.py</code>.</p>
+  </div>
+</footer>
+</body>
+</html>
